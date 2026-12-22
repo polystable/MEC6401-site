@@ -4,7 +4,7 @@
     "href": "cours/01-feuille-de-route.html",
     "title": "Séance 1 – Introduction générale à la mécanique des corps déformables",
     "section": "",
-    "text": "Objectifs de la séance\n\nIdentifier les applications des grandes déformations en ingénierie (élastomères, tissus biologiques, structures gonflables, etc.).\nLister les ingrédients d’un problème de mécanique des solides et la façon dont ils s’enchaînent : la feuille de route du cours.\nComprendre la différence entre un problème d’élasticité linéaire et non-linénaire.\nIdentifier les sources d’instabilité: géométrique, matérielle et liée aux conditions aux limites.\nSe familiariser avec la notation indicielle (tenseurs) strictement nécessaire pour la suite.",
+    "text": "Objectifs de la séance\n\nIdentifier les applications des grandes déformations en ingénierie (élastomères, tissus biologiques, structures gonflables, etc.).\nLister les ingrédients d’un problème de mécanique des solides et la façon dont ils s’enchaînent : la feuille de route du cours.\nComprendre la différence entre un problème d’élasticité linéaire et non linéaire.\nIdentifier les sources d’instabilité: géométrique, matérielle et liée aux conditions aux limites.\nSe familiariser avec la notation indicielle (tenseurs) strictement nécessaire pour la suite.",
     "crumbs": [
       "Accueil",
       "Partie I – Fondements",
