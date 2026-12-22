@@ -1,0 +1,17 @@
+# Environnement conda pour MEC6401
+# Création :   conda env create -f environment.yml
+# Activation : conda activate mec6401
+name: mec6401
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - matplotlib
+  - sympy
+  - jupyterlab
+  - ipykernel
+  # Éléments finis (exemples de la partie II). Sous Windows : utiliser WSL2 (voir Mise en route).
+  - fenics-dolfinx
+  - pyvista

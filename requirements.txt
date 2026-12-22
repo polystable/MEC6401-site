@@ -1,0 +1,7 @@
+# Paquets minimaux pour exécuter les exemples des chapitres 1 à 10 sans FEniCSx
+# Installation : python -m pip install -r requirements.txt
+numpy
+scipy
+matplotlib
+sympy
+jupyter

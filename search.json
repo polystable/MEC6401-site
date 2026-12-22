@@ -1,0 +1,206 @@
+[
+  {
+    "objectID": "cours/01-feuille-de-route.html",
+    "href": "cours/01-feuille-de-route.html",
+    "title": "Séance 1 – Introduction générale à la mécanique des corps déformables",
+    "section": "",
+    "text": "Objectifs de la séance\n\nIdentifier les applications des grandes déformations en ingénierie (élastomères, tissus biologiques, structures gonflables, etc.).\nLister les ingrédients d’un problème de mécanique des solides et la façon dont ils s’enchaînent : la feuille de route du cours.\nComprendre la différence entre un problème d’élasticité linéaire et non-linénaire.\nIdentifier les sources d’instabilité: géométrique, matérielle et liée aux conditions aux limites.\nSe familiariser avec la notation indicielle (tenseurs) strictement nécessaire pour la suite.",
+    "crumbs": [
+      "Accueil",
+      "Partie I – Fondements",
+      "Séance 1 – Introduction générale à la mécanique des corps déformables"
+    ]
+  },
+  {
+    "objectID": "cours/01-feuille-de-route.html#sec-motivation",
+    "href": "cours/01-feuille-de-route.html#sec-motivation",
+    "title": "Séance 1 – Introduction générale à la mécanique des corps déformables",
+    "section": "1 Pourquoi ce cours ?",
+    "text": "1 Pourquoi ce cours ?\nDans le cours de résistance des matériaux au baccalauréat, on suppose presque toujours que les déplacements et les rotations sont petits et que la contrainte est proportionnelle à la déformation (loi de Hooke). Ces hypothèses sont excellentes pour une poutre en acier ou une plaque en aluminium, mais elles deviennent fausses dès que le matériau est mou, que la structure est mince ou que les rotations sont grandes. Voici quelques exemples que nous reprendrons pendant la session.\nÉlastomères et caoutchoucs. Un élastique de bureau s’allonge facilement de plusieurs fois sa longueur et revient à sa forme initiale. La relation force–allongement est fortement non linéaire : elle montre une pente initiale faible, puis celle-ci augmente brutalement près de la rupture (courbe en J). Aucun module d’Young unique ne décrit ce comportement.\nSemelles de chaussures. Les mousses et élastomères des semelles sont comprimés de façon importante à chaque pas. On verra que certains modèles non-linéaires simples prédisent un comportement absurde en forte compression (séance 8). Certains motifs de semelles mènent à un comportement auxétique (coefficient de Poisson négatif) pour améliorer le confort (séance 11).\nTissus biologiques. Les tissus mous du corps humain, i.e., peau, artères, tendons, cartilage, etc., sont quasi incompressibles, anisotropes (e.g., renforcés par des fibres de collagène) et se raidissent fortement quand on les étire. La modélisation des tissus est au cœur de la conception de dispositifs biomédicaux (endoprothèses, valves cardiaques, chirurgie).\nStructures gonflables et robots souples (soft robots). Une membrane mince ne résiste pratiquement pas à la flexion et sa forme est déterminée par la pression et par la tension dans la membrane. Les déplacements sont grands même si les déformations restent modérées. Il s’agit donc d’une non-linéarité géométrique. Un ballon de baudruche présente même une instabilité (la pression passe par un maximum pendant le gonflage) qu’on étudiera à la séance 9. Cette instabilité peut être utilisée comme une fonctionalité par des robots souples qui se déforment par pression d’air (séance 11).\n\n\n\n\n\n\nNote\n\n\n\nPoint commun de ces exemples. Les déplacements, les rotations ou les déformations ne sont plus petits, et la réponse du matériau n’est plus linéaire. Pour les traiter, il faut reprendre la mécanique des solides depuis le début, sans les hypothèses de linéarisation, en identifiant clairement à quel endroit chacune intervient.",
+    "crumbs": [
+      "Accueil",
+      "Partie I – Fondements",
+      "Séance 1 – Introduction générale à la mécanique des corps déformables"
+    ]
+  },
+  {
+    "objectID": "cours/01-feuille-de-route.html#sec-probleme",
+    "href": "cours/01-feuille-de-route.html#sec-probleme",
+    "title": "Séance 1 – Introduction générale à la mécanique des corps déformables",
+    "section": "2 Qu’est-ce qu’un problème de mécanique des solides ?",
+    "text": "2 Qu’est-ce qu’un problème de mécanique des solides ?\nUn problème de mécanique des solides consiste à déterminer, pour un corps soumis à des conditions frontières et un chargement externe, comment il se déforme et quels efforts internes s’y développent. Les données et les inconnues sont toujours les mêmes :\n\n\n\n\n\n\n\nDonnées\nInconnues (champs vectoriels et tensoriels)\n\n\n\n\nGéométrie du corps dans une configuration de référence\nDéplacement \\(\\mathbf{u}(\\mathbf{X},t)\\) de chaque point; champ vectoriel\n\n\nMatériau (loi de comportement)\nDéformation en chaque point; champ tensoriel\n\n\nConditions cinématiques (déplacements imposés nuls ou non-nuls)\nContrainte en chaque point; champ tensoriel\n\n\nChargement (force, pression, gravité, etc.)\n\n\n\n\nLes inconnues sont des champs : des fonctions de la position (et éventuellement du temps). Résoudre le problème, c’est trouver ces fonctions.\n\n2.1 Feuille de route\nLa Figure 1 résume l’enchaînement des notions du cours. Chaque boîte correspond à une ou deux séances.\n\n\n\n\n\n\n\n\nFigure 1: Feuille de route du cours. La cinématique décrit la géométrie de la déformation, la contrainte décrit les efforts internes, et la loi de comportement relie les deux. Les lois de bilan et la thermodynamique imposent des contraintes universelles. Combinées aux conditions aux limites, ces équations forment un problème aux limites, résolu analytiquement ou numériquement.\n\n\n\n\n\nLes grandes étapes, dans l’ordre du cours :\n\nMouvement et cinématique (séance 3). On décrit où va chaque point matériel : \\(\\mathbf{x} = \\boldsymbol{\\chi}(\\mathbf{X}, t)\\), où \\(\\mathbf{X}\\) repère un point dans la configuration de référence et \\(\\mathbf{x}\\) sa position actuelle. L’objet central est le gradient de transformation \\(\\mathbf{F} = \\partial \\mathbf{x} / \\partial \\mathbf{X}\\), qui contient toute l’information locale sur la déformation et la rotation.\nDéformations (séance 4). On sépare ce qui change les longueurs et les angles (la déformation) de ce qui ne les change pas (la rotation rigide). Il existe plusieurs mesures de déformation ; elles coïncident toutes avec le tenseur des petites déformations \\(\\boldsymbol{\\varepsilon}\\) quand les déformations et les rotations sont petites.\nContraintes et lois de bilan (séance 5). On décrit les efforts internes par un tenseur des contraintes, et on écrit la conservation de la masse et de la quantité de mouvement. En grandes déformations, il faut préciser sur quelle configuration (de référence ou actuelle) on mesure les forces et les surfaces, d’où plusieurs tenseurs de contrainte (Cauchy, Piola-Kirchhoff).\nThermodynamique et lois de comportement (séance 6). La loi de comportement relie la contrainte à la déformation ; c’est elle qui distingue l’acier du caoutchouc. La thermodynamique et le principe d’objectivité limitent fortement la forme qu’elle peut prendre.\nProblème aux limites (séances 2 et 9). En combinant les équations précédentes avec les conditions aux limites, on obtient un système d’équations aux dérivées partielles pour les champs inconnus.\nSolution : analytique pour des géométries et des chargements simples (on en fera plusieurs), numérique (éléments finis) dans les autres cas. Les deux approches se complètent : la solution analytique sert à comprendre et à vérifier, la simulation permet de traiter des cas réalistes.\nApplications (séances 8 à 11) : matériaux hyperélastiques, instabilités, biomécanique, robotique souple, origami et kirigami, métamatériaux.\n\n\n\n\n\n\n\nNote\n\n\n\nThéorie ou simulation ? Un logiciel d’éléments finis résout exactement les mêmes équations que celles que nous écrirons au tableau, avec les mêmes hypothèses. Il ne peut pas corriger une loi de comportement inadaptée ni détecter seul qu’une hypothèse de petites déformations est violée. Comprendre la théorie, c’est savoir choisir le bon modèle et juger si la réponse d’un logiciel est plausible.",
+    "crumbs": [
+      "Accueil",
+      "Partie I – Fondements",
+      "Séance 1 – Introduction générale à la mécanique des corps déformables"
+    ]
+  },
+  {
+    "objectID": "cours/01-feuille-de-route.html#sec-nonlinearites",
+    "href": "cours/01-feuille-de-route.html#sec-nonlinearites",
+    "title": "Séance 1 – Introduction générale à la mécanique des corps déformables",
+    "section": "3 Linéaire ou non linéaire ?",
+    "text": "3 Linéaire ou non linéaire ?\nUn problème de mécanique des solides est linéaire si doubler les charges double la réponse. Trois sources peuvent briser cette proportionnalité :\n\n\n\n\n\n\n\n\nSource\nOrigine\nExemples\n\n\n\n\nGéométrique\nGrands déplacements ou grandes rotations : la géométrie change de façon importante sous chargement\nMembrane gonflable, flambement d’une tige, câble\n\n\nMatérielle\nLa loi de comportement n’est pas linéaire\nCaoutchouc, tissus biologiques, plasticité\n\n\nConditions aux limites\nLa zone d’application des charges dépend de la solution\nContact (pneu sur la route), pression qui suit la surface déformée\n\n\n\nL’élasticité linéaire, qu’on reverra en détail à la séance 2, néglige les trois. Dans ce cours, on étudiera surtout les deux premières sources de non-linéarité.\n\n\n\n\n\n\nAstuceExemple résolu – Traction d’un élastique : linéaire ou non ?\n\n\n\nUn élastique en caoutchouc naturel est étiré en traction simple. Notons \\(\\lambda = \\ell / L\\) l’élongation (longueur actuelle divisée par la longueur initiale) et \\(P\\) la contrainte nominale (force divisée par l’aire initiale de la section).\nModèle linéaire (loi de Hooke). Avec la déformation \\(\\varepsilon = \\lambda - 1\\) et le module d’Young \\(E\\) : \\[\nP_{\\text{lin}} = E\\,(\\lambda - 1).\n\\tag{1}\\]\nModèle néo-hookéen (séance 8). Pour un matériau incompressible de module de cisaillement \\(\\mu\\), on montrera que \\[\nP_{\\text{NH}} = \\mu \\left( \\lambda - \\frac{1}{\\lambda^{2}} \\right).\n\\tag{2}\\]\nEn petites déformations (\\(\\lambda = 1 + \\varepsilon\\), \\(|\\varepsilon| \\ll 1\\)), \\(\\lambda^{-2} \\approx 1 - 2\\varepsilon\\), donc \\(P_{\\text{NH}} \\approx 3\\mu\\,\\varepsilon\\) : les deux modèles coïncident si \\(E = 3\\mu\\) (matériau incompressible, \\(\\nu = 1/2\\)). Comparons-les sur une plage réaliste, avec un module de cisaillement de l’ordre de \\(\\mu = 0{,}5\\) MPa, ordre de grandeur typique d’un caoutchouc souple.\n\n\n\n\nCode\nimport numpy as np\nimport matplotlib.pyplot as plt\n\nmu = 0.5e6          # module de cisaillement [Pa]\nE = 3 * mu          # module d'Young équivalent en petites déformations [Pa]\n\nlam = np.linspace(0.25, 4.0, 400)          # élongation [-]\nP_lin = E * (lam - 1)                      # Hooke [Pa]\nP_nh = mu * (lam - 1 / lam**2)             # néo-hookéen [Pa]\n\nfig, ax = plt.subplots(figsize=(6.5, 4))\nax.plot(lam, P_lin / 1e6, label=\"Hooke : $E(\\\\lambda-1)$\")\nax.plot(lam, P_nh / 1e6, label=\"Néo-hookéen : $\\\\mu(\\\\lambda-\\\\lambda^{-2})$\")\nax.axhline(0, color=\"0.6\", lw=0.8); ax.axvline(1, color=\"0.6\", lw=0.8)\nax.set_xlabel(\"Élongation $\\\\lambda$ [-]\")\nax.set_ylabel(\"Contrainte nominale $P$ [MPa]\")\nax.set_ylim(-8, 5)\nax.legend(); ax.grid(alpha=0.3)\nplt.tight_layout(); plt.show()\n\nfor l in (1.05, 2.0, 4.0):\n    print(f\"lambda = {l:4.2f} :  P_lin = {E*(l-1)/1e6:6.3f} MPa,  \"\n          f\"P_NH = {mu*(l-1/l**2)/1e6:6.3f} MPa\")\n\n\n\n\n\n\n\n\nFigure 2: Traction et compression d’un caoutchouc : loi de Hooke et modèle néo-hookéen. Les deux modèles coïncident près de \\(\\lambda = 1\\), puis divergent. En compression, la loi de Hooke prédit qu’une contrainte finie suffit pour écraser le matériau jusqu’à une épaisseur nulle (\\(\\lambda \\to 0\\)), ce qui est physiquement absurde.\n\n\n\n\n\nlambda = 1.05 :  P_lin =  0.075 MPa,  P_NH =  0.071 MPa\nlambda = 2.00 :  P_lin =  1.500 MPa,  P_NH =  0.875 MPa\nlambda = 4.00 :  P_lin =  4.500 MPa,  P_NH =  1.969 MPa\n\n\nÀ 5 % d’allongement, les deux modèles diffèrent de quelques pour cent ; à \\(\\lambda = 2\\) ou \\(\\lambda = 4\\), ce n’est plus du tout le cas. Notez aussi que la courbe néo-hookéenne n’est même pas qualitativement juste à grande élongation : un vrai caoutchouc se raidit près de la rupture. On verra à la séance 8 des modèles qui capturent ce raidissement (Gent, Arruda-Boyce, Ogden).\n\n\n\n\n\n\nImportantHypothèse linéaire\n\n\n\nLa loi de Hooke combine deux hypothèses distinctes : une mesure de déformation linéaire (\\(\\varepsilon = \\lambda - 1\\)) et une relation linéaire entre cette déformation et la contrainte. Le cours traite les deux séparément : la première dans les séances 3 et 4, la seconde dans les séances 6 et 8.",
+    "crumbs": [
+      "Accueil",
+      "Partie I – Fondements",
+      "Séance 1 – Introduction générale à la mécanique des corps déformables"
+    ]
+  },
+  {
+    "objectID": "cours/01-feuille-de-route.html#sec-notation",
+    "href": "cours/01-feuille-de-route.html#sec-notation",
+    "title": "Séance 1 – Introduction générale à la mécanique des corps déformables",
+    "section": "4 Notation indicielle",
+    "text": "4 Notation indicielle\nNous utiliserons une notation compacte pour écrire les équations en trois dimensions. On travaille dans une base orthonormée fixe \\(\\{\\mathbf{e}_1, \\mathbf{e}_2, \\mathbf{e}_3\\}\\) ; un vecteur s’écrit \\(\\mathbf{u} = u_1\\mathbf{e}_1 + u_2\\mathbf{e}_2 + u_3\\mathbf{e}_3\\), et on le désigne simplement par ses composantes \\(u_i\\), avec \\(i \\in \\{1, 2, 3\\}\\).\n\n4.1 Convention de sommation d’Einstein\n\n\n\n\n\n\nNote\n\n\n\nRègle. Un indice répété deux fois dans un même terme est sommé de 1 à 3. Un indice ne peut jamais apparaître plus de deux fois dans un terme.\n\n\n\\[\na_i b_i = a_1 b_1 + a_2 b_2 + a_3 b_3 = \\mathbf{a} \\cdot \\mathbf{b},\n\\qquad\nA_{ij} x_j = \\sum_{j=1}^{3} A_{ij} x_j = (\\mathbf{A}\\mathbf{x})_i .\n\\]\n\nUn indice sommé est muet : on peut le renommer librement (\\(a_i b_i = a_k b_k\\)).\nUn indice non sommé est libre : il doit apparaître dans chaque terme de l’équation, et l’équation en représente trois (une par valeur de l’indice). Ainsi \\(y_i = A_{ij} x_j\\) représente trois équations ; \\(\\sigma_{ij} = \\lambda\\,\\varepsilon_{kk}\\,\\delta_{ij} + 2\\mu\\,\\varepsilon_{ij}\\) en représente neuf.\n\n\n\n4.2 Symbole de Kronecker et symbole de permutation\n\\[\n\\delta_{ij} = \\begin{cases} 1 & \\text{si } i = j \\\\ 0 & \\text{si } i \\neq j \\end{cases}\n\\qquad\\qquad\n\\epsilon_{ijk} = \\begin{cases}\n+1 & \\text{si } (i,j,k) \\text{ est une permutation paire de } (1,2,3) \\\\\n-1 & \\text{si c'est une permutation impaire} \\\\\n\\phantom{+}0 & \\text{si deux indices sont égaux}\n\\end{cases}\n\\]\nLe symbole de Kronecker \\(\\delta_{ij}\\) représente les composantes du tenseur identité \\(\\mathbf{I}\\) ; il « remplace » un indice : \\(\\delta_{ij} u_j = u_i\\), et \\(\\delta_{ii} = 3\\). Le symbole de permutation sert à écrire le produit vectoriel et le déterminant : \\[\n(\\mathbf{a} \\times \\mathbf{b})_i = \\epsilon_{ijk}\\, a_j\\, b_k,\n\\qquad\n\\det \\mathbf{A} = \\epsilon_{ijk}\\, A_{1i} A_{2j} A_{3k}.\n\\]\nUne identité très utile (à savoir retrouver) : \\[\n\\epsilon_{ijk}\\,\\epsilon_{imn} = \\delta_{jm}\\delta_{kn} - \\delta_{jn}\\delta_{km}.\n\\tag{3}\\]\n\n\n4.3 Dérivées : la virgule\nOn note une dérivée partielle par rapport à une coordonnée par une virgule : \\(u_{i,j} = \\partial u_i / \\partial x_j\\). Avec la convention de sommation :\n\n\n\n\n\n\n\n\nOpérateur\nNotation tensorielle\nNotation indicielle\n\n\n\n\nGradient d’un scalaire\n\\(\\nabla \\phi\\)\n\\(\\phi_{,i}\\)\n\n\nGradient d’un vecteur\n\\(\\nabla \\mathbf{u}\\)\n\\(u_{i,j}\\)\n\n\nDivergence d’un vecteur\n\\(\\nabla \\cdot \\mathbf{u}\\)\n\\(u_{i,i}\\)\n\n\nDivergence d’un tenseur\n\\(\\nabla \\cdot \\boldsymbol{\\sigma}\\)\n\\(\\sigma_{ij,j}\\)\n\n\nLaplacien\n\\(\\nabla^2 \\mathbf{u}\\)\n\\(u_{i,jj}\\)\n\n\nRotationnel\n\\(\\nabla \\times \\mathbf{u}\\)\n\\(\\epsilon_{ijk}\\, u_{k,j}\\)\n\n\n\nEnfin, le théorème de la divergence (Gauss), que nous utiliserons pour passer d’un bilan sur un volume à une équation locale, s’écrit pour un champ tensoriel \\(T_{ij}\\) défini dans un volume \\(V\\) de frontière \\(\\partial V\\) et de normale extérieure \\(n_j\\) : \\[\n\\int_{\\partial V} T_{ij}\\, n_j \\,\\mathrm{d}A = \\int_{V} T_{ij,j}\\, \\mathrm{d}V .\n\\tag{4}\\]\n\n\n\n\n\n\nAvertissementAttention\n\n\n\nUne expression comme \\(a_i b_i c_i\\) n’a pas de sens en notation indicielle (indice répété trois fois). De même, \\(a_i + b_j\\) est incorrect : les indices libres doivent être les mêmes dans tous les termes.\n\n\n\n\n4.4 Exercices de notation\n\nDéveloppez \\(\\sigma_{ij} n_j\\) pour \\(i = 1\\).\nMontrez que \\(\\delta_{ij}\\delta_{jk} = \\delta_{ik}\\) et que \\(\\epsilon_{ijk}\\,\\delta_{jk} = 0\\).\nÀ l’aide de l’éq. 3, montrez que \\(\\mathbf{a} \\times (\\mathbf{b} \\times \\mathbf{c}) = (\\mathbf{a}\\cdot\\mathbf{c})\\,\\mathbf{b} - (\\mathbf{a}\\cdot\\mathbf{b})\\,\\mathbf{c}\\).\nSoit \\(\\varepsilon_{ij} = \\tfrac{1}{2}(u_{i,j} + u_{j,i})\\). Calculez \\(\\varepsilon_{kk}\\) et interprétez le résultat.\n\n\n\nSolutions\n\n\n\\(\\sigma_{1j} n_j = \\sigma_{11} n_1 + \\sigma_{12} n_2 + \\sigma_{13} n_3\\) : c’est la première composante du vecteur contrainte sur une facette de normale \\(\\mathbf{n}\\).\n\\(\\delta_{ij}\\delta_{jk}\\) : la somme sur \\(j\\) ne garde que \\(j = i\\), d’où \\(\\delta_{ik}\\). Pour \\(\\epsilon_{ijk}\\delta_{jk} = \\epsilon_{ijj}\\) : deux indices égaux, donc zéro.\n\\([\\mathbf{a}\\times(\\mathbf{b}\\times\\mathbf{c})]_i = \\epsilon_{ijk} a_j \\epsilon_{kmn} b_m c_n = \\epsilon_{kij}\\epsilon_{kmn} a_j b_m c_n = (\\delta_{im}\\delta_{jn} - \\delta_{in}\\delta_{jm}) a_j b_m c_n = b_i (a_j c_j) - c_i (a_j b_j)\\).\n\\(\\varepsilon_{kk} = u_{k,k} = \\nabla\\cdot\\mathbf{u}\\) : en petites déformations, c’est la variation relative de volume.",
+    "crumbs": [
+      "Accueil",
+      "Partie I – Fondements",
+      "Séance 1 – Introduction générale à la mécanique des corps déformables"
+    ]
+  },
+  {
+    "objectID": "cours/01-feuille-de-route.html#pour-la-prochaine-séance",
+    "href": "cours/01-feuille-de-route.html#pour-la-prochaine-séance",
+    "title": "Séance 1 – Introduction générale à la mécanique des corps déformables",
+    "section": "5 Pour la prochaine séance",
+    "text": "5 Pour la prochaine séance\nÀ la séance 2, on écrit les 15 équations à 15 inconnues de l’élasticité linéaire, on résout deux problèmes classiques et on montre précisément où cette théorie échoue. Révisez d’ici là la notion de contrainte et la loi de Hooke vues en résistance des matériaux.",
+    "crumbs": [
+      "Accueil",
+      "Partie I – Fondements",
+      "Séance 1 – Introduction générale à la mécanique des corps déformables"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "MEC6401 – Mécanique des corps déformables",
+    "section": "",
+    "text": "En bref\n\nSéances : le lundi, 3 h, 13 séances (du 11 janvier au 12 avril 2027).\nFormat : tout se fait au tableau. Ces notes reprennent la matière, avec des exemples résolus analytiquement et numériquement (Python).\nÉvaluation : devoirs 10 %, contrôle périodique 25 %, projet 30 %, examen final 35 %.\nPlan de cours : disponible sur Moodle",
+    "crumbs": [
+      "Accueil",
+      "MEC6401 – Mécanique des corps déformables"
+    ]
+  },
+  {
+    "objectID": "index.html#comment-utiliser-ces-notes",
+    "href": "index.html#comment-utiliser-ces-notes",
+    "title": "MEC6401 – Mécanique des corps déformables",
+    "section": "Comment utiliser ces notes",
+    "text": "Comment utiliser ces notes\nChaque chapitre correspond à une séance de cours. Les dérivations faites au tableau y sont reprises, complétées par des exemples et du code que vous pouvez exécuter et modifier. Chaque page existe aussi en version PDF (lien « PDF » dans la marge de droite).\nQuatre types d’encadrés reviennent tout au long des notes :\n\n\n\n\n\n\nImportantHypothèse linéaire\n\n\n\nIndique l’endroit précis où l’on fait une hypothèse de linéarisation. En grandes déformations, on reviendra sur chacun de ces encadrés pour voir ce qui change.\n\n\n\n\n\n\n\n\nAstuceExemple résolu\n\n\n\nExemple traité de bout en bout : mise en équations, solution analytique, solution numérique et vérification.\n\n\n\n\n\n\n\n\nAvertissementAttention\n\n\n\nPiège fréquent ou confusion classique.\n\n\n\n\n\n\n\n\nNote\n\n\n\nRemarque, rappel ou complément.\n\n\nPour exécuter le code, suivez d’abord la page Mise en route.",
+    "crumbs": [
+      "Accueil",
+      "MEC6401 – Mécanique des corps déformables"
+    ]
+  },
+  {
+    "objectID": "index.html#calendrier",
+    "href": "index.html#calendrier",
+    "title": "MEC6401 – Mécanique des corps déformables",
+    "section": "Calendrier",
+    "text": "Calendrier\n\n\n\nSéance\nDate\nContenu\n\n\n\n\n1\n11 janvier\nFeuille de route du cours\n\n\n2\n18 janvier\nÉlasticité linéaire : 15 équations, 15 inconnues\n\n\n3\n25 janvier\nCinématique des grandes transformations\n\n\n4\n1er février\nMesures de déformation\n\n\n5\n8 février\nContraintes et lois de bilan\n\n\n6\n15 février\nThermodynamique et hyperélasticité\n\n\n7\n22 février\nContrôle périodique en classe\n\n\n\n1er–5 mars\nSemaine de relâche\n\n\n8\n8 mars\nModèles hyperélastiques\n\n\n9\n15 mars\nProblèmes aux limites en grandes déformations et instabilités matérielles\n\n\n10\n22 mars\nBifurcations et instabilités géométriques\n\n\n11\n31 mars (mercredi, horaire du lundi)\nÉtat de l’art et applications\n\n\n12\n5 avril\nPrésentations des projets en classe\n\n\n13\n12 avril\nExamen final en classe",
+    "crumbs": [
+      "Accueil",
+      "MEC6401 – Mécanique des corps déformables"
+    ]
+  },
+  {
+    "objectID": "index.html#évaluation",
+    "href": "index.html#évaluation",
+    "title": "MEC6401 – Mécanique des corps déformables",
+    "section": "Évaluation",
+    "text": "Évaluation\n\n\n\n\n\n\n\n\nÉvaluation\nPoids\nDate(s)\n\n\n\n\nDevoirs 1, 2, 3 et 4 (4 × 2,5 %)\n10 %\n1er février, 15 février, 22 mars, 2 avril (23 h 59)\n\n\nContrôle périodique (en classe, 3 h)\n25 %\n22 février\n\n\nProjet en équipe de deux\n30 %\nproposition 8 mars (5 %), présentation 5 avril (10 %), rapport et code 16 avril (15 %)\n\n\nExamen final (en classe, 3 h)\n35 %\n12 avril\n\n\n\n\n\n\n\n\n\nAvertissementAttention\n\n\n\nCertains problèmes des devoirs seront repris tels quels au contrôle périodique et à l’examen final. L’usage d’outils d’IA générative est permis pour les devoirs s’il est déclaré, mais c’est votre compréhension qui sera évaluée en classe.\n\n\nAu contrôle périodique et à l’examen final, aucune documentation n’est permise. Un aide-mémoire est fourni, et la calculatrice non programmable est autorisée. L’examen final porte sur les séances 1 à 10.",
+    "crumbs": [
+      "Accueil",
+      "MEC6401 – Mécanique des corps déformables"
+    ]
+  },
+  {
+    "objectID": "index.html#références",
+    "href": "index.html#références",
+    "title": "MEC6401 – Mécanique des corps déformables",
+    "section": "Références",
+    "text": "Références\n\nG. A. Holzapfel, Nonlinear Solid Mechanics: A Continuum Approach for Engineering, Wiley, 2000.\nZ. Suo, notes du cours ES 241 – Advanced Elasticity, Harvard University. Trois parties sur les grandes déformations : théorie générale, élasticité des caoutchoucs et cas particuliers.\nJ. J. Vlassak, notes du cours ES 240 – Solid Mechanics, Harvard University.",
+    "crumbs": [
+      "Accueil",
+      "MEC6401 – Mécanique des corps déformables"
+    ]
+  },
+  {
+    "objectID": "index.html#utilisation-de-lintelligence-artificielle",
+    "href": "index.html#utilisation-de-lintelligence-artificielle",
+    "title": "MEC6401 – Mécanique des corps déformables",
+    "section": "Utilisation de l’intelligence artificielle",
+    "text": "Utilisation de l’intelligence artificielle\nCe site et ces notes ont été préparés avec l’aide de Claude, un assistant d’intelligence artificielle d’Anthropic, pour la rédaction, les figures, le code et la mise en page. Le professeur en a défini le contenu et en demeure responsable. Si vous trouvez une erreur, signalez-la-lui.",
+    "crumbs": [
+      "Accueil",
+      "MEC6401 – Mécanique des corps déformables"
+    ]
+  },
+  {
+    "objectID": "mise-en-route.html",
+    "href": "mise-en-route.html",
+    "title": "Mise en route",
+    "section": "",
+    "text": "En bref\n\nLes exemples des notes utilisent Python avec NumPy, SciPy et Matplotlib.\nQuelques exemples de la partie II (champs 2D/3D en grandes déformations) utilisent la bibliothèque d’éléments finis FEniCSx.\nInstallation recommandée : conda (via Miniforge), qui gère les deux cas sur macOS, Linux et Windows (WSL2).",
+    "crumbs": [
+      "Accueil",
+      "Mise en route"
+    ]
+  },
+  {
+    "objectID": "mise-en-route.html#installer-python-avec-miniforge",
+    "href": "mise-en-route.html#installer-python-avec-miniforge",
+    "title": "Mise en route",
+    "section": "1 Installer Python avec Miniforge",
+    "text": "1 Installer Python avec Miniforge\nMiniforge est une distribution minimale de conda qui utilise par défaut le canal communautaire conda-forge, où se trouve FEniCSx.\n\nTéléchargez l’installateur correspondant à votre système sur la page du projet Miniforge (GitHub, conda-forge/miniforge).\nInstallez-le en suivant les instructions de la page (sous macOS et Linux, un script .sh à lancer dans le terminal).\nOuvrez un nouveau terminal et vérifiez :\n\nconda --version\n\n\n\n\n\n\nNote\n\n\n\nSi vous avez déjà Anaconda ou Miniconda, vous pouvez les utiliser : ajoutez simplement -c conda-forge aux commandes ci-dessous, ou utilisez le fichier environment.yml qui le précise déjà.",
+    "crumbs": [
+      "Accueil",
+      "Mise en route"
+    ]
+  },
+  {
+    "objectID": "mise-en-route.html#créer-lenvironnement-du-cours",
+    "href": "mise-en-route.html#créer-lenvironnement-du-cours",
+    "title": "Mise en route",
+    "section": "2 Créer l’environnement du cours",
+    "text": "2 Créer l’environnement du cours\nCréez un dossier pour le cours et téléchargez-y le fichier environment.yml (clic droit, « Enregistrer le lien sous »). Dans un terminal, placez-vous dans ce dossier, puis :\nconda env create -f environment.yml\nconda activate mec6401\nL’environnement mec6401 contient Python 3.12, NumPy, SciPy, Matplotlib, SymPy, JupyterLab et FEniCSx. Il faut l’activer (conda activate mec6401) chaque fois que vous ouvrez un terminal.\nVérifiez l’installation :\npython -c \"import numpy, scipy, matplotlib; print('OK')\"\n\n\n\n\n\n\nAstuceVersion légère (sans FEniCSx)\n\n\n\nPour les chapitres 1 à 10, NumPy, SciPy et Matplotlib suffisent. Si l’installation de FEniCSx pose problème, téléchargez requirements.txt dans votre dossier et commencez avec :\npython -m pip install -r requirements.txt",
+    "crumbs": [
+      "Accueil",
+      "Mise en route"
+    ]
+  },
+  {
+    "objectID": "mise-en-route.html#exécuter-les-exemples",
+    "href": "mise-en-route.html#exécuter-les-exemples",
+    "title": "Mise en route",
+    "section": "3 Exécuter les exemples",
+    "text": "3 Exécuter les exemples\nChaque bloc de code des notes est autonome : copiez-le (bouton en haut à droite du bloc) dans un fichier .py ou dans une cellule Jupyter.\nOption 1 – script Python\nconda activate mec6401\npython exemple.py\nOption 2 – JupyterLab (recommandé pour explorer)\nconda activate mec6401\njupyter lab\nUne page s’ouvre dans votre navigateur ; créez un carnet (notebook) Python et collez-y le code.\nOption 3 – VS Code : installez les extensions Python et Jupyter, puis choisissez l’interpréteur mec6401 (en bas à droite de la fenêtre).\n\n\n\n\n\n\nAstuceBonne pratique\n\n\n\nNe vous contentez pas d’exécuter le code : changez les paramètres (géométrie, matériau, chargement) et prédisez le résultat avant de relancer. C’est la meilleure façon de développer l’intuition physique visée par le cours.",
+    "crumbs": [
+      "Accueil",
+      "Mise en route"
+    ]
+  },
+  {
+    "objectID": "mise-en-route.html#fenicsx-éléments-finis",
+    "href": "mise-en-route.html#fenicsx-éléments-finis",
+    "title": "Mise en route",
+    "section": "4 FEniCSx (éléments finis)",
+    "text": "4 FEniCSx (éléments finis)\nFEniCSx est utilisé pour quelques exemples de la partie II (plissement, cylindre épais en grandes déformations) et peut servir dans les projets.\nmacOS et Linux : il est déjà inclus dans environment.yml. Vérifiez :\nconda activate mec6401\npython -c \"import dolfinx; print(dolfinx.__version__)\"\nWindows : nous recommandons d’utiliser WSL2 (sous-système Linux de Windows).\n\nDans PowerShell (en mode administrateur) : wsl --install, puis redémarrez.\nOuvrez le terminal Ubuntu et installez Miniforge pour Linux (section 1).\nCréez l’environnement comme à la section 2.\nDans VS Code, l’extension WSL permet de travailler directement dans cet environnement.\n\nAlternative pour tous : Docker. Si Docker est installé, l’image officielle évite toute installation :\ndocker run -ti -v \"$(pwd)\":/root/shared -w /root/shared dolfinx/dolfinx:stable\n\n\n\n\n\n\nAvertissementAttention\n\n\n\nL’interface de FEniCSx évolue d’une version à l’autre. Les exemples des notes indiquent la version utilisée ; si un exemple échoue, vérifiez d’abord votre version avec la commande ci-dessus.",
+    "crumbs": [
+      "Accueil",
+      "Mise en route"
+    ]
+  },
+  {
+    "objectID": "mise-en-route.html#en-cas-de-problème",
+    "href": "mise-en-route.html#en-cas-de-problème",
+    "title": "Mise en route",
+    "section": "5 En cas de problème",
+    "text": "5 En cas de problème\n\nVérifiez que l’environnement est activé : le nom (mec6401) doit apparaître au début de la ligne de commande.\nCopiez le message d’erreur complet.\nPosez la question sur le forum Moodle du cours en indiquant votre système d’exploitation et la commande lancée.",
+    "crumbs": [
+      "Accueil",
+      "Mise en route"
+    ]
+  }
+]

@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>feuille-de-route – MEC6401 – Mécanique des corps déformables</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../mise-en-route.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-37909932808ea686c38e3f92d77260f7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Aller au contenu principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">MEC6401 – Mécanique des corps déformables</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Accueil</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../mise-en-route.html"> 
+<span class="menu-text">Mise en route</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barre d'outils">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Fil d'Ariane"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../cours/01-feuille-de-route.html">Partie I – Fondements</a></li><li class="breadcrumb-item"><a href="../cours/01-feuille-de-route.html">Séance 1 – Introduction générale à la mécanique des corps déformables</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MEC6401 – Mécanique des corps déformables</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../mise-en-route.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mise en route</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Partie I – Fondements</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cours/01-feuille-de-route.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Séance 1 – Introduction générale à la mécanique des corps déformables</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table des matières</h2>
+   
+  <ul>
+  <li><a href="#sec-motivation" id="toc-sec-motivation" class="nav-link active" data-scroll-target="#sec-motivation"><span class="header-section-number">1</span> Pourquoi ce cours ?</a></li>
+  <li><a href="#sec-probleme" id="toc-sec-probleme" class="nav-link" data-scroll-target="#sec-probleme"><span class="header-section-number">2</span> Qu’est-ce qu’un problème de mécanique des solides ?</a>
+  <ul class="collapse">
+  <li><a href="#sec-feuille-de-route" id="toc-sec-feuille-de-route" class="nav-link" data-scroll-target="#sec-feuille-de-route"><span class="header-section-number">2.1</span> Feuille de route</a></li>
+  </ul></li>
+  <li><a href="#sec-nonlinearites" id="toc-sec-nonlinearites" class="nav-link" data-scroll-target="#sec-nonlinearites"><span class="header-section-number">3</span> Linéaire ou non linéaire ?</a></li>
+  <li><a href="#sec-notation" id="toc-sec-notation" class="nav-link" data-scroll-target="#sec-notation"><span class="header-section-number">4</span> Notation indicielle</a>
+  <ul class="collapse">
+  <li><a href="#convention-de-sommation-deinstein" id="toc-convention-de-sommation-deinstein" class="nav-link" data-scroll-target="#convention-de-sommation-deinstein"><span class="header-section-number">4.1</span> Convention de sommation d’Einstein</a></li>
+  <li><a href="#symbole-de-kronecker-et-symbole-de-permutation" id="toc-symbole-de-kronecker-et-symbole-de-permutation" class="nav-link" data-scroll-target="#symbole-de-kronecker-et-symbole-de-permutation"><span class="header-section-number">4.2</span> Symbole de Kronecker et symbole de permutation</a></li>
+  <li><a href="#dérivées-la-virgule" id="toc-dérivées-la-virgule" class="nav-link" data-scroll-target="#dérivées-la-virgule"><span class="header-section-number">4.3</span> Dérivées : la virgule</a></li>
+  <li><a href="#exercices-de-notation" id="toc-exercices-de-notation" class="nav-link" data-scroll-target="#exercices-de-notation"><span class="header-section-number">4.4</span> Exercices de notation</a></li>
+  </ul></li>
+  <li><a href="#pour-la-prochaine-séance" id="toc-pour-la-prochaine-séance" class="nav-link" data-scroll-target="#pour-la-prochaine-séance"><span class="header-section-number">5</span> Pour la prochaine séance</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Autres formats</h2><ul><li><a href="01-feuille-de-route.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Fil d'Ariane"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../cours/01-feuille-de-route.html">Partie I – Fondements</a></li><li class="breadcrumb-item"><a href="../cours/01-feuille-de-route.html">Séance 1 – Introduction générale à la mécanique des corps déformables</a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Séance 1 – Introduction générale à la mécanique des corps déformables</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Montrer tout le code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Cacher tout le code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">Voir les sources</a></li></ul></div></div>
+<p class="subtitle lead">Pourquoi étudier la mécanique des corps déformables en génie mécanique?</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Date de publication</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">11 janvier 2027</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="en-bref">
+<p><strong>Objectifs de la séance</strong></p>
+<ul>
+<li>Identifier les applications des grandes déformations en ingénierie (élastomères, tissus biologiques, structures gonflables, etc.).</li>
+<li>Lister les ingrédients d’un problème de mécanique des solides et la façon dont ils s’enchaînent : la <strong>feuille de route</strong> du cours.</li>
+<li>Comprendre la différence entre un problème d’élasticité <strong>linéaire</strong> et <strong>non-linénaire</strong>.</li>
+<li>Identifier les sources d’instabilité: géométrique, matérielle et liée aux conditions aux limites.</li>
+<li>Se familiariser avec la <strong>notation indicielle (tenseurs)</strong> strictement nécessaire pour la suite.</li>
+</ul>
+</div>
+<section id="sec-motivation" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="sec-motivation"><span class="header-section-number">1</span> Pourquoi ce cours ?</h2>
+<p>Dans le cours de résistance des matériaux au baccalauréat, on suppose presque toujours que les déplacements et les rotations sont petits et que la contrainte est proportionnelle à la déformation (loi de Hooke). Ces hypothèses sont excellentes pour une poutre en acier ou une plaque en aluminium, mais elles deviennent fausses dès que le matériau est mou, que la structure est mince ou que les rotations sont grandes. Voici quelques exemples que nous reprendrons pendant la session.</p>
+<p><strong>Élastomères et caoutchoucs.</strong> Un élastique de bureau s’allonge facilement de plusieurs fois sa longueur et revient à sa forme initiale. La relation force–allongement est fortement non linéaire : elle montre une pente initiale faible, puis celle-ci augmente brutalement près de la rupture (courbe en J). Aucun module d’Young unique ne décrit ce comportement.</p>
+<p><strong>Semelles de chaussures.</strong> Les mousses et élastomères des semelles sont comprimés de façon importante à chaque pas. On verra que certains modèles non-linéaires simples prédisent un comportement absurde en forte compression (séance 8). Certains motifs de semelles mènent à un comportement auxétique (coefficient de Poisson négatif) pour améliorer le confort (séance 11).</p>
+<p><strong>Tissus biologiques.</strong> Les tissus mous du corps humain, i.e., peau, artères, tendons, cartilage, etc., sont quasi incompressibles, anisotropes (e.g., renforcés par des fibres de collagène) et se raidissent fortement quand on les étire. La modélisation des tissus est au cœur de la conception de dispositifs biomédicaux (endoprothèses, valves cardiaques, chirurgie).</p>
+<p><strong>Structures gonflables et robots souples (soft robots).</strong> Une membrane mince ne résiste pratiquement pas à la flexion et sa forme est déterminée par la pression et par la tension dans la membrane. Les déplacements sont grands même si les déformations restent modérées. Il s’agit donc d’une <strong>non-linéarité géométrique</strong>. Un ballon de baudruche présente même une instabilité (la pression passe par un maximum pendant le gonflage) qu’on étudiera à la séance 9. Cette instabilité peut être utilisée comme une fonctionalité par des robots souples qui se déforment par pression d’air (séance 11).</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Point commun de ces exemples.</strong> Les déplacements, les rotations ou les déformations ne sont plus petits, et la réponse du matériau n’est plus linéaire. Pour les traiter, il faut reprendre la mécanique des solides depuis le début, sans les hypothèses de linéarisation, en identifiant clairement à quel endroit chacune intervient.</p>
+</div>
+</div>
+</section>
+<section id="sec-probleme" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="sec-probleme"><span class="header-section-number">2</span> Qu’est-ce qu’un problème de mécanique des solides ?</h2>
+<p>Un problème de mécanique des solides consiste à déterminer, pour un corps soumis à des conditions frontières et un chargement externe, <strong>comment il se déforme</strong> et <strong>quels efforts internes s’y développent</strong>. Les données et les inconnues sont toujours les mêmes :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Données</th>
+<th style="text-align: left;">Inconnues (champs vectoriels et tensoriels)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Géométrie du corps dans une configuration de référence</td>
+<td style="text-align: left;">Déplacement <span class="math inline">\(\mathbf{u}(\mathbf{X},t)\)</span> de chaque point; champ vectoriel</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Matériau (loi de comportement)</td>
+<td style="text-align: left;">Déformation en chaque point; champ tensoriel</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Conditions cinématiques (déplacements imposés nuls ou non-nuls)</td>
+<td style="text-align: left;">Contrainte en chaque point; champ tensoriel</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chargement (force, pression, gravité, etc.)</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+<p>Les inconnues sont des <strong>champs</strong> : des fonctions de la position (et éventuellement du temps). Résoudre le problème, c’est trouver ces fonctions.</p>
+<section id="sec-feuille-de-route" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="sec-feuille-de-route"><span class="header-section-number">2.1</span> Feuille de route</h3>
+<p>La <a href="#fig-feuille-de-route" class="quarto-xref">Figure&nbsp;1</a> résume l’enchaînement des notions du cours. Chaque boîte correspond à une ou deux séances.</p>
+<div id="cell-fig-feuille-de-route" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display">
+<div id="fig-feuille-de-route" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-feuille-de-route-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01-feuille-de-route_files/figure-html/fig-feuille-de-route-output-1.png" width="854" height="527" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-feuille-de-route-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Feuille de route du cours. La cinématique décrit la géométrie de la déformation, la contrainte décrit les efforts internes, et la loi de comportement relie les deux. Les lois de bilan et la thermodynamique imposent des contraintes universelles. Combinées aux conditions aux limites, ces équations forment un problème aux limites, résolu analytiquement ou numériquement.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Les grandes étapes, dans l’ordre du cours :</p>
+<ol type="1">
+<li><strong>Mouvement et cinématique</strong> (séance 3). On décrit où va chaque point matériel : <span class="math inline">\(\mathbf{x} = \boldsymbol{\chi}(\mathbf{X}, t)\)</span>, où <span class="math inline">\(\mathbf{X}\)</span> repère un point dans la configuration de référence et <span class="math inline">\(\mathbf{x}\)</span> sa position actuelle. L’objet central est le <strong>gradient de transformation</strong> <span class="math inline">\(\mathbf{F} = \partial \mathbf{x} / \partial \mathbf{X}\)</span>, qui contient toute l’information locale sur la déformation <em>et</em> la rotation.</li>
+<li><strong>Déformations</strong> (séance 4). On sépare ce qui change les longueurs et les angles (la déformation) de ce qui ne les change pas (la rotation rigide). Il existe plusieurs mesures de déformation ; elles coïncident toutes avec le tenseur des petites déformations <span class="math inline">\(\boldsymbol{\varepsilon}\)</span> quand les déformations et les rotations sont petites.</li>
+<li><strong>Contraintes et lois de bilan</strong> (séance 5). On décrit les efforts internes par un tenseur des contraintes, et on écrit la conservation de la masse et de la quantité de mouvement. En grandes déformations, il faut préciser sur quelle configuration (de référence ou actuelle) on mesure les forces et les surfaces, d’où plusieurs tenseurs de contrainte (Cauchy, Piola-Kirchhoff).</li>
+<li><strong>Thermodynamique et lois de comportement</strong> (séance 6). La loi de comportement relie la contrainte à la déformation ; c’est elle qui distingue l’acier du caoutchouc. La thermodynamique et le principe d’objectivité limitent fortement la forme qu’elle peut prendre.</li>
+<li><strong>Problème aux limites</strong> (séances 2 et 9). En combinant les équations précédentes avec les conditions aux limites, on obtient un système d’équations aux dérivées partielles pour les champs inconnus.</li>
+<li><strong>Solution</strong> : analytique pour des géométries et des chargements simples (on en fera plusieurs), numérique (éléments finis) dans les autres cas. Les deux approches se complètent : la solution analytique sert à comprendre et à vérifier, la simulation permet de traiter des cas réalistes.</li>
+<li><strong>Applications</strong> (séances 8 à 11) : matériaux hyperélastiques, instabilités, biomécanique, robotique souple, origami et kirigami, métamatériaux.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Théorie ou simulation ?</strong> Un logiciel d’éléments finis résout exactement les mêmes équations que celles que nous écrirons au tableau, avec les mêmes hypothèses. Il ne peut pas corriger une loi de comportement inadaptée ni détecter seul qu’une hypothèse de petites déformations est violée. Comprendre la théorie, c’est savoir <strong>choisir le bon modèle</strong> et <strong>juger si la réponse d’un logiciel est plausible</strong>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-nonlinearites" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="sec-nonlinearites"><span class="header-section-number">3</span> Linéaire ou non linéaire ?</h2>
+<p>Un problème de mécanique des solides est <strong>linéaire</strong> si doubler les charges double la réponse. Trois sources peuvent briser cette proportionnalité :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Origine</th>
+<th style="text-align: left;">Exemples</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Géométrique</strong></td>
+<td style="text-align: left;">Grands déplacements ou grandes rotations : la géométrie change de façon importante sous chargement</td>
+<td style="text-align: left;">Membrane gonflable, flambement d’une tige, câble</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Matérielle</strong></td>
+<td style="text-align: left;">La loi de comportement n’est pas linéaire</td>
+<td style="text-align: left;">Caoutchouc, tissus biologiques, plasticité</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Conditions aux limites</strong></td>
+<td style="text-align: left;">La zone d’application des charges dépend de la solution</td>
+<td style="text-align: left;">Contact (pneu sur la route), pression qui suit la surface déformée</td>
+</tr>
+</tbody>
+</table>
+<p>L’élasticité linéaire, qu’on reverra en détail à la séance 2, néglige les trois. Dans ce cours, on étudiera surtout les deux premières sources de non-linéarité.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Exemple résolu – Traction d’un élastique : linéaire ou non ?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Un élastique en caoutchouc naturel est étiré en traction simple. Notons <span class="math inline">\(\lambda = \ell / L\)</span> l’<strong>élongation</strong> (longueur actuelle divisée par la longueur initiale) et <span class="math inline">\(P\)</span> la <strong>contrainte nominale</strong> (force divisée par l’aire <em>initiale</em> de la section).</p>
+<p><em>Modèle linéaire (loi de Hooke).</em> Avec la déformation <span class="math inline">\(\varepsilon = \lambda - 1\)</span> et le module d’Young <span class="math inline">\(E\)</span> : <span id="eq-hooke-1d"><span class="math display">\[
+P_{\text{lin}} = E\,(\lambda - 1).
+\tag{1}\]</span></span></p>
+<p><em>Modèle néo-hookéen (séance 8).</em> Pour un matériau incompressible de module de cisaillement <span class="math inline">\(\mu\)</span>, on montrera que <span id="eq-nh-1d"><span class="math display">\[
+P_{\text{NH}} = \mu \left( \lambda - \frac{1}{\lambda^{2}} \right).
+\tag{2}\]</span></span></p>
+<p>En petites déformations (<span class="math inline">\(\lambda = 1 + \varepsilon\)</span>, <span class="math inline">\(|\varepsilon| \ll 1\)</span>), <span class="math inline">\(\lambda^{-2} \approx 1 - 2\varepsilon\)</span>, donc <span class="math inline">\(P_{\text{NH}} \approx 3\mu\,\varepsilon\)</span> : les deux modèles coïncident si <span class="math inline">\(E = 3\mu\)</span> (matériau incompressible, <span class="math inline">\(\nu = 1/2\)</span>). Comparons-les sur une plage réaliste, avec un module de cisaillement de l’ordre de <span class="math inline">\(\mu = 0{,}5\)</span> MPa, ordre de grandeur typique d’un caoutchouc souple.</p>
+</div>
+</div>
+<div id="cell-fig-elastique" class="cell" data-execution_count="2">
+<details open="" class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>mu <span class="op">=</span> <span class="fl">0.5e6</span>          <span class="co"># module de cisaillement [Pa]</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>E <span class="op">=</span> <span class="dv">3</span> <span class="op">*</span> mu          <span class="co"># module d'Young équivalent en petites déformations [Pa]</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>lam <span class="op">=</span> np.linspace(<span class="fl">0.25</span>, <span class="fl">4.0</span>, <span class="dv">400</span>)          <span class="co"># élongation [-]</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>P_lin <span class="op">=</span> E <span class="op">*</span> (lam <span class="op">-</span> <span class="dv">1</span>)                      <span class="co"># Hooke [Pa]</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>P_nh <span class="op">=</span> mu <span class="op">*</span> (lam <span class="op">-</span> <span class="dv">1</span> <span class="op">/</span> lam<span class="op">**</span><span class="dv">2</span>)             <span class="co"># néo-hookéen [Pa]</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="dv">4</span>))</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>ax.plot(lam, P_lin <span class="op">/</span> <span class="fl">1e6</span>, label<span class="op">=</span><span class="st">"Hooke : $E(</span><span class="ch">\\</span><span class="st">lambda-1)$"</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>ax.plot(lam, P_nh <span class="op">/</span> <span class="fl">1e6</span>, label<span class="op">=</span><span class="st">"Néo-hookéen : $</span><span class="ch">\\</span><span class="st">mu(</span><span class="ch">\\</span><span class="st">lambda-</span><span class="ch">\\</span><span class="st">lambda^{-2})$"</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"0.6"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)<span class="op">;</span> ax.axvline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">"0.6"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Élongation $</span><span class="ch">\\</span><span class="st">lambda$ [-]"</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Contrainte nominale $P$ [MPa]"</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="op">-</span><span class="dv">8</span>, <span class="dv">5</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>ax.legend()<span class="op">;</span> ax.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l <span class="kw">in</span> (<span class="fl">1.05</span>, <span class="fl">2.0</span>, <span class="fl">4.0</span>):</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"lambda = </span><span class="sc">{</span>l<span class="sc">:4.2f}</span><span class="ss"> :  P_lin = </span><span class="sc">{</span>E<span class="op">*</span>(l<span class="op">-</span><span class="dv">1</span>)<span class="op">/</span><span class="fl">1e6</span><span class="sc">:6.3f}</span><span class="ss"> MPa,  "</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"P_NH = </span><span class="sc">{</span>mu<span class="op">*</span>(l<span class="op">-</span><span class="dv">1</span><span class="op">/</span>l<span class="op">**</span><span class="dv">2</span>)<span class="op">/</span><span class="fl">1e6</span><span class="sc">:6.3f}</span><span class="ss"> MPa"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div id="fig-elastique" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-elastique-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="01-feuille-de-route_files/figure-html/fig-elastique-output-1.png" width="615" height="374" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-elastique-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Traction et compression d’un caoutchouc : loi de Hooke et modèle néo-hookéen. Les deux modèles coïncident près de <span class="math inline">\(\lambda = 1\)</span>, puis divergent. En compression, la loi de Hooke prédit qu’une contrainte finie suffit pour écraser le matériau jusqu’à une épaisseur nulle (<span class="math inline">\(\lambda \to 0\)</span>), ce qui est physiquement absurde.
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>lambda = 1.05 :  P_lin =  0.075 MPa,  P_NH =  0.071 MPa
+lambda = 2.00 :  P_lin =  1.500 MPa,  P_NH =  0.875 MPa
+lambda = 4.00 :  P_lin =  4.500 MPa,  P_NH =  1.969 MPa</code></pre>
+</div>
+</div>
+<p>À 5 % d’allongement, les deux modèles diffèrent de quelques pour cent ; à <span class="math inline">\(\lambda = 2\)</span> ou <span class="math inline">\(\lambda = 4\)</span>, ce n’est plus du tout le cas. Notez aussi que la courbe néo-hookéenne n’est même pas qualitativement juste à grande élongation : un vrai caoutchouc se raidit près de la rupture. On verra à la séance 8 des modèles qui capturent ce raidissement (Gent, Arruda-Boyce, Ogden).</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Hypothèse linéaire
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La loi de Hooke combine deux hypothèses distinctes : une <strong>mesure de déformation linéaire</strong> (<span class="math inline">\(\varepsilon = \lambda - 1\)</span>) et une <strong>relation linéaire</strong> entre cette déformation et la contrainte. Le cours traite les deux séparément : la première dans les séances 3 et 4, la seconde dans les séances 6 et 8.</p>
+</div>
+</div>
+</section>
+<section id="sec-notation" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="sec-notation"><span class="header-section-number">4</span> Notation indicielle</h2>
+<p>Nous utiliserons une notation compacte pour écrire les équations en trois dimensions. On travaille dans une base orthonormée fixe <span class="math inline">\(\{\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3\}\)</span> ; un vecteur s’écrit <span class="math inline">\(\mathbf{u} = u_1\mathbf{e}_1 + u_2\mathbf{e}_2 + u_3\mathbf{e}_3\)</span>, et on le désigne simplement par ses composantes <span class="math inline">\(u_i\)</span>, avec <span class="math inline">\(i \in \{1, 2, 3\}\)</span>.</p>
+<section id="convention-de-sommation-deinstein" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="convention-de-sommation-deinstein"><span class="header-section-number">4.1</span> Convention de sommation d’Einstein</h3>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Règle.</strong> Un indice répété <strong>deux fois</strong> dans un même terme est sommé de 1 à 3. Un indice ne peut <strong>jamais</strong> apparaître plus de deux fois dans un terme.</p>
+</div>
+</div>
+<p><span class="math display">\[
+a_i b_i = a_1 b_1 + a_2 b_2 + a_3 b_3 = \mathbf{a} \cdot \mathbf{b},
+\qquad
+A_{ij} x_j = \sum_{j=1}^{3} A_{ij} x_j = (\mathbf{A}\mathbf{x})_i .
+\]</span></p>
+<ul>
+<li>Un indice sommé est <strong>muet</strong> : on peut le renommer librement (<span class="math inline">\(a_i b_i = a_k b_k\)</span>).</li>
+<li>Un indice non sommé est <strong>libre</strong> : il doit apparaître dans <strong>chaque</strong> terme de l’équation, et l’équation en représente trois (une par valeur de l’indice). Ainsi <span class="math inline">\(y_i = A_{ij} x_j\)</span> représente trois équations ; <span class="math inline">\(\sigma_{ij} = \lambda\,\varepsilon_{kk}\,\delta_{ij} + 2\mu\,\varepsilon_{ij}\)</span> en représente neuf.</li>
+</ul>
+</section>
+<section id="symbole-de-kronecker-et-symbole-de-permutation" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="symbole-de-kronecker-et-symbole-de-permutation"><span class="header-section-number">4.2</span> Symbole de Kronecker et symbole de permutation</h3>
+<p><span class="math display">\[
+\delta_{ij} = \begin{cases} 1 &amp; \text{si } i = j \\ 0 &amp; \text{si } i \neq j \end{cases}
+\qquad\qquad
+\epsilon_{ijk} = \begin{cases}
++1 &amp; \text{si } (i,j,k) \text{ est une permutation paire de } (1,2,3) \\
+-1 &amp; \text{si c'est une permutation impaire} \\
+\phantom{+}0 &amp; \text{si deux indices sont égaux}
+\end{cases}
+\]</span></p>
+<p>Le symbole de Kronecker <span class="math inline">\(\delta_{ij}\)</span> représente les composantes du tenseur identité <span class="math inline">\(\mathbf{I}\)</span> ; il « remplace » un indice : <span class="math inline">\(\delta_{ij} u_j = u_i\)</span>, et <span class="math inline">\(\delta_{ii} = 3\)</span>. Le symbole de permutation sert à écrire le produit vectoriel et le déterminant : <span class="math display">\[
+(\mathbf{a} \times \mathbf{b})_i = \epsilon_{ijk}\, a_j\, b_k,
+\qquad
+\det \mathbf{A} = \epsilon_{ijk}\, A_{1i} A_{2j} A_{3k}.
+\]</span></p>
+<p>Une identité très utile (à savoir retrouver) : <span id="eq-epsilon-delta"><span class="math display">\[
+\epsilon_{ijk}\,\epsilon_{imn} = \delta_{jm}\delta_{kn} - \delta_{jn}\delta_{km}.
+\tag{3}\]</span></span></p>
+</section>
+<section id="dérivées-la-virgule" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="dérivées-la-virgule"><span class="header-section-number">4.3</span> Dérivées : la virgule</h3>
+<p>On note une dérivée partielle par rapport à une coordonnée par une virgule : <span class="math inline">\(u_{i,j} = \partial u_i / \partial x_j\)</span>. Avec la convention de sommation :</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Opérateur</th>
+<th style="text-align: left;">Notation tensorielle</th>
+<th style="text-align: left;">Notation indicielle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Gradient d’un scalaire</td>
+<td style="text-align: left;"><span class="math inline">\(\nabla \phi\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\phi_{,i}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gradient d’un vecteur</td>
+<td style="text-align: left;"><span class="math inline">\(\nabla \mathbf{u}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(u_{i,j}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Divergence d’un vecteur</td>
+<td style="text-align: left;"><span class="math inline">\(\nabla \cdot \mathbf{u}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(u_{i,i}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Divergence d’un tenseur</td>
+<td style="text-align: left;"><span class="math inline">\(\nabla \cdot \boldsymbol{\sigma}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sigma_{ij,j}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Laplacien</td>
+<td style="text-align: left;"><span class="math inline">\(\nabla^2 \mathbf{u}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(u_{i,jj}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rotationnel</td>
+<td style="text-align: left;"><span class="math inline">\(\nabla \times \mathbf{u}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\epsilon_{ijk}\, u_{k,j}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>Enfin, le <strong>théorème de la divergence</strong> (Gauss), que nous utiliserons pour passer d’un bilan sur un volume à une équation locale, s’écrit pour un champ tensoriel <span class="math inline">\(T_{ij}\)</span> défini dans un volume <span class="math inline">\(V\)</span> de frontière <span class="math inline">\(\partial V\)</span> et de normale extérieure <span class="math inline">\(n_j\)</span> : <span id="eq-divergence"><span class="math display">\[
+\int_{\partial V} T_{ij}\, n_j \,\mathrm{d}A = \int_{V} T_{ij,j}\, \mathrm{d}V .
+\tag{4}\]</span></span></p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Attention
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une expression comme <span class="math inline">\(a_i b_i c_i\)</span> n’a <strong>pas de sens</strong> en notation indicielle (indice répété trois fois). De même, <span class="math inline">\(a_i + b_j\)</span> est incorrect : les indices libres doivent être les mêmes dans tous les termes.</p>
+</div>
+</div>
+</section>
+<section id="exercices-de-notation" class="level3" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="exercices-de-notation"><span class="header-section-number">4.4</span> Exercices de notation</h3>
+<ol type="1">
+<li>Développez <span class="math inline">\(\sigma_{ij} n_j\)</span> pour <span class="math inline">\(i = 1\)</span>.</li>
+<li>Montrez que <span class="math inline">\(\delta_{ij}\delta_{jk} = \delta_{ik}\)</span> et que <span class="math inline">\(\epsilon_{ijk}\,\delta_{jk} = 0\)</span>.</li>
+<li>À l’aide de l’<a href="#eq-epsilon-delta" class="quarto-xref">éq.&nbsp;3</a>, montrez que <span class="math inline">\(\mathbf{a} \times (\mathbf{b} \times \mathbf{c}) = (\mathbf{a}\cdot\mathbf{c})\,\mathbf{b} - (\mathbf{a}\cdot\mathbf{b})\,\mathbf{c}\)</span>.</li>
+<li>Soit <span class="math inline">\(\varepsilon_{ij} = \tfrac{1}{2}(u_{i,j} + u_{j,i})\)</span>. Calculez <span class="math inline">\(\varepsilon_{kk}\)</span> et interprétez le résultat.</li>
+</ol>
+<details class="solution">
+<summary>
+Solutions
+</summary>
+<ol type="1">
+<li><span class="math inline">\(\sigma_{1j} n_j = \sigma_{11} n_1 + \sigma_{12} n_2 + \sigma_{13} n_3\)</span> : c’est la première composante du vecteur contrainte sur une facette de normale <span class="math inline">\(\mathbf{n}\)</span>.</li>
+<li><span class="math inline">\(\delta_{ij}\delta_{jk}\)</span> : la somme sur <span class="math inline">\(j\)</span> ne garde que <span class="math inline">\(j = i\)</span>, d’où <span class="math inline">\(\delta_{ik}\)</span>. Pour <span class="math inline">\(\epsilon_{ijk}\delta_{jk} = \epsilon_{ijj}\)</span> : deux indices égaux, donc zéro.</li>
+<li><span class="math inline">\([\mathbf{a}\times(\mathbf{b}\times\mathbf{c})]_i = \epsilon_{ijk} a_j \epsilon_{kmn} b_m c_n = \epsilon_{kij}\epsilon_{kmn} a_j b_m c_n = (\delta_{im}\delta_{jn} - \delta_{in}\delta_{jm}) a_j b_m c_n = b_i (a_j c_j) - c_i (a_j b_j)\)</span>.</li>
+<li><span class="math inline">\(\varepsilon_{kk} = u_{k,k} = \nabla\cdot\mathbf{u}\)</span> : en petites déformations, c’est la variation relative de volume.</li>
+</ol>
+</details>
+</section>
+</section>
+<section id="pour-la-prochaine-séance" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="pour-la-prochaine-séance"><span class="header-section-number">5</span> Pour la prochaine séance</h2>
+<p>À la séance 2, on écrit les <strong>15 équations à 15 inconnues</strong> de l’élasticité linéaire, on résout deux problèmes classiques et on montre précisément où cette théorie échoue. Révisez d’ici là la notion de contrainte et la loi de Hooke vues en résistance des matériaux.</p>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/polystable\.github\.io\/MEC6401-site\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Code défilable","output":"Sortie défilable"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../mise-en-route.html" class="pagination-link" aria-label="Mise en route">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Mise en route</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Code source</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Séance 1 – Introduction générale à la mécanique des corps déformables"</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Pourquoi étudier la mécanique des corps déformables en génie mécanique?"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="an">date:</span><span class="co"> 2027-01-11</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="an">date-format:</span><span class="co"> "D MMMM YYYY"</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="an">jupyter:</span><span class="co"> mec6401</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>::: {.en-bref}</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>**Objectifs de la séance**</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Identifier les applications des grandes déformations en ingénierie (élastomères, tissus biologiques, structures gonflables, etc.).</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Lister les ingrédients d'un problème de mécanique des solides et la façon dont ils s'enchaînent : la **feuille de route** du cours.</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Comprendre la différence entre un problème d'élasticité **linéaire** et **non-linénaire**.</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Identifier les sources d'instabilité: géométrique, matérielle et liée aux conditions aux limites.</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Se familiariser avec la **notation indicielle (tenseurs)** strictement nécessaire pour la suite.</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pourquoi ce cours ? {#sec-motivation}</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>Dans le cours de résistance des matériaux au baccalauréat, on suppose presque toujours que les déplacements et les rotations sont petits et que la contrainte est proportionnelle à la déformation (loi de Hooke). Ces hypothèses sont excellentes pour une poutre en acier ou une plaque en aluminium, mais elles deviennent fausses dès que le matériau est mou, que la structure est mince ou que les rotations sont grandes. Voici quelques exemples que nous reprendrons pendant la session.</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>**Élastomères et caoutchoucs.** Un élastique de bureau s'allonge facilement de plusieurs fois sa longueur et revient à sa forme initiale. La relation force–allongement est fortement non linéaire : elle montre une pente initiale faible, puis celle-ci augmente brutalement près de la rupture (courbe en J). Aucun module d'Young unique ne décrit ce comportement.</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>**Semelles de chaussures.** Les mousses et élastomères des semelles sont comprimés de façon importante à chaque pas. On verra que certains modèles non-linéaires simples prédisent un comportement absurde en forte compression (séance 8). Certains motifs de semelles mènent à un comportement auxétique (coefficient de Poisson négatif) pour améliorer le confort (séance 11).</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>**Tissus biologiques.** Les tissus mous du corps humain, i.e., peau, artères, tendons, cartilage, etc., sont quasi incompressibles, anisotropes (e.g., renforcés par des fibres de collagène) et se raidissent fortement quand on les étire. La modélisation des tissus est au cœur de la conception de dispositifs biomédicaux (endoprothèses, valves cardiaques, chirurgie).</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>**Structures gonflables et robots souples (soft robots).** Une membrane mince ne résiste pratiquement pas à la flexion et sa forme est déterminée par la pression et par la tension dans la membrane. Les déplacements sont grands même si les déformations restent modérées. Il s'agit donc d'une **non-linéarité géométrique**. Un ballon de baudruche présente même une instabilité (la pression passe par un maximum pendant le gonflage) qu'on étudiera à la séance 9. Cette instabilité peut être utilisée comme une fonctionalité par des robots souples qui se déforment par pression d'air (séance 11).</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>**Point commun de ces exemples.** Les déplacements, les rotations ou les déformations ne sont plus petits, et la réponse du matériau n'est plus linéaire. Pour les traiter, il faut reprendre la mécanique des solides depuis le début, sans les hypothèses de linéarisation, en identifiant clairement à quel endroit chacune intervient.</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## Qu'est-ce qu'un problème de mécanique des solides ? {#sec-probleme}</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>Un problème de mécanique des solides consiste à déterminer, pour un corps soumis à des conditions frontières et un chargement externe, **comment il se déforme** et **quels efforts internes s'y développent**. Les données et les inconnues sont toujours les mêmes :</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Données <span class="pp">|</span> Inconnues (champs vectoriels et tensoriels) <span class="pp">|</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Géométrie du corps dans une configuration de référence <span class="pp">|</span> Déplacement $\mathbf{u}(\mathbf{X},t)$ de chaque point; champ vectoriel<span class="pp">|</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Matériau (loi de comportement) <span class="pp">|</span> Déformation en chaque point; champ tensoriel<span class="pp">|</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>Conditions cinématiques (déplacements imposés nuls ou non-nuls)<span class="pp">|</span> Contrainte en chaque point; champ tensoriel<span class="pp">|</span> </span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Chargement (force, pression, gravité, etc.) <span class="pp">|</span>  <span class="pp">|</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>Les inconnues sont des **champs** : des fonctions de la position (et éventuellement du temps). Résoudre le problème, c'est trouver ces fonctions.</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="fu">### Feuille de route {#sec-feuille-de-route}</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>La @fig-feuille-de-route résume l'enchaînement des notions du cours. Chaque boîte correspond à une ou deux séances.</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-feuille-de-route</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Feuille de route du cours. La cinématique décrit la géométrie de la déformation, la contrainte décrit les efforts internes, et la loi de comportement relie les deux. Les lois de bilan et la thermodynamique imposent des contraintes universelles. Combinées aux conditions aux limites, ces équations forment un problème aux limites, résolu analytiquement ou numériquement."</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> FancyBboxPatch</span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">5.6</span>))</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="dv">0</span>, <span class="dv">10</span>)<span class="op">;</span> ax.set_ylim(<span class="dv">0</span>, <span class="fl">6.6</span>)<span class="op">;</span> ax.axis(<span class="st">"off"</span>)</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> boite(x, y, texte, couleur, w<span class="op">=</span><span class="fl">2.3</span>, h<span class="op">=</span><span class="fl">0.85</span>):</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>    ax.add_patch(FancyBboxPatch((x <span class="op">-</span> w<span class="op">/</span><span class="dv">2</span>, y <span class="op">-</span> h<span class="op">/</span><span class="dv">2</span>), w, h,</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>                 boxstyle<span class="op">=</span><span class="st">"round,pad=0.05,rounding_size=0.15"</span>,</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>                 fc<span class="op">=</span>couleur, ec<span class="op">=</span><span class="st">"0.25"</span>, lw<span class="op">=</span><span class="fl">1.1</span>))</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>    ax.text(x, y, texte, ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"center"</span>, fontsize<span class="op">=</span><span class="fl">9.5</span>)</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fleche(x0, y0, x1, y1, txt<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>    ax.annotate(<span class="st">""</span>, xy<span class="op">=</span>(x1, y1), xytext<span class="op">=</span>(x0, y0),</span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>                arrowprops<span class="op">=</span><span class="bu">dict</span>(arrowstyle<span class="op">=</span><span class="st">"-|&gt;"</span>, lw<span class="op">=</span><span class="fl">1.2</span>, color<span class="op">=</span><span class="st">"0.25"</span>))</span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> txt:</span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>        ax.text((x0<span class="op">+</span>x1)<span class="op">/</span><span class="dv">2</span> <span class="op">+</span> <span class="fl">0.08</span>, (y0<span class="op">+</span>y1)<span class="op">/</span><span class="dv">2</span>, txt, fontsize<span class="op">=</span><span class="dv">8</span>, color<span class="op">=</span><span class="st">"0.3"</span>)</span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>bleu, orange, vert, gris <span class="op">=</span> <span class="st">"#dbe9f6"</span>, <span class="st">"#fde3c8"</span>, <span class="st">"#d9efd9"</span>, <span class="st">"#eeeeee"</span></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>boite(<span class="fl">1.7</span>, <span class="fl">6.0</span>, <span class="st">"Mouvement</span><span class="ch">\n</span><span class="st">$</span><span class="ch">\\</span><span class="st">mathbf</span><span class="sc">{x}</span><span class="st"> = </span><span class="ch">\\</span><span class="st">chi(</span><span class="ch">\\</span><span class="st">mathbf</span><span class="sc">{X}</span><span class="st">, t)$"</span>, bleu)</span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>boite(<span class="fl">1.7</span>, <span class="fl">4.6</span>, <span class="st">"Cinématique</span><span class="ch">\n</span><span class="st">$</span><span class="ch">\\</span><span class="st">mathbf</span><span class="sc">{F}</span><span class="st">$, décomposition polaire"</span>, bleu)</span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>boite(<span class="fl">1.7</span>, <span class="fl">3.2</span>, <span class="st">"Déformations</span><span class="ch">\n</span><span class="st">$</span><span class="ch">\\</span><span class="st">mathbf</span><span class="sc">{C}</span><span class="st">$, $</span><span class="ch">\\</span><span class="st">mathbf</span><span class="sc">{E}</span><span class="st">$, $</span><span class="ch">\\</span><span class="st">varepsilon$"</span>, bleu)</span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>boite(<span class="fl">8.3</span>, <span class="fl">6.0</span>, <span class="st">"Forces</span><span class="ch">\n</span><span class="st">volume, surface"</span>, orange)</span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>boite(<span class="fl">8.3</span>, <span class="fl">4.6</span>, <span class="st">"Contraintes</span><span class="ch">\n</span><span class="st">$</span><span class="ch">\\</span><span class="st">sigma$, $</span><span class="ch">\\</span><span class="st">mathbf</span><span class="sc">{P}</span><span class="st">$, $</span><span class="ch">\\</span><span class="st">mathbf</span><span class="sc">{S}</span><span class="st">$"</span>, orange)</span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>boite(<span class="fl">8.3</span>, <span class="fl">3.2</span>, <span class="st">"Lois de bilan</span><span class="ch">\n</span><span class="st">masse, quantité de mvt"</span>, orange)</span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>boite(<span class="fl">5.0</span>, <span class="fl">4.6</span>, <span class="st">"Thermodynamique</span><span class="ch">\n</span><span class="st">énergie, entropie"</span>, gris)</span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>boite(<span class="fl">5.0</span>, <span class="fl">3.2</span>, <span class="st">"Loi de comportement</span><span class="ch">\n</span><span class="st">$</span><span class="ch">\\</span><span class="st">sigma = </span><span class="ch">\\</span><span class="st">hat{</span><span class="ch">\\</span><span class="st">sigma}(</span><span class="ch">\\</span><span class="st">mathbf</span><span class="sc">{F}</span><span class="st">)$"</span>, gris)</span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>boite(<span class="fl">5.0</span>, <span class="fl">1.85</span>, <span class="st">"Problème aux limites</span><span class="ch">\n</span><span class="st">équations + conditions aux limites"</span>, vert, w<span class="op">=</span><span class="fl">3.6</span>)</span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>boite(<span class="fl">2.6</span>, <span class="fl">0.5</span>, <span class="st">"Solution analytique</span><span class="ch">\n</span><span class="st">(géométries simples)"</span>, vert)</span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>boite(<span class="fl">7.4</span>, <span class="fl">0.5</span>, <span class="st">"Solution numérique</span><span class="ch">\n</span><span class="st">(éléments finis)"</span>, vert)</span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>fleche(<span class="fl">1.7</span>, <span class="fl">5.55</span>, <span class="fl">1.7</span>, <span class="fl">5.05</span>)<span class="op">;</span> fleche(<span class="fl">1.7</span>, <span class="fl">4.15</span>, <span class="fl">1.7</span>, <span class="fl">3.65</span>)</span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>fleche(<span class="fl">8.3</span>, <span class="fl">5.55</span>, <span class="fl">8.3</span>, <span class="fl">5.05</span>)<span class="op">;</span> fleche(<span class="fl">8.3</span>, <span class="fl">4.15</span>, <span class="fl">8.3</span>, <span class="fl">3.65</span>)</span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>fleche(<span class="fl">2.85</span>, <span class="fl">3.2</span>, <span class="fl">3.8</span>, <span class="fl">3.2</span>)<span class="op">;</span> fleche(<span class="fl">7.15</span>, <span class="fl">3.2</span>, <span class="fl">6.2</span>, <span class="fl">3.2</span>)</span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>fleche(<span class="fl">5.0</span>, <span class="fl">4.15</span>, <span class="fl">5.0</span>, <span class="fl">3.65</span>, <span class="st">"admissibilité"</span>)</span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>fleche(<span class="fl">1.7</span>, <span class="fl">2.75</span>, <span class="fl">3.6</span>, <span class="fl">2.1</span>)<span class="op">;</span> fleche(<span class="fl">8.3</span>, <span class="fl">2.75</span>, <span class="fl">6.4</span>, <span class="fl">2.1</span>)<span class="op">;</span> fleche(<span class="fl">5.0</span>, <span class="fl">2.75</span>, <span class="fl">5.0</span>, <span class="fl">2.3</span>)</span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>fleche(<span class="fl">4.2</span>, <span class="fl">1.4</span>, <span class="fl">3.0</span>, <span class="fl">0.95</span>)<span class="op">;</span> fleche(<span class="fl">5.8</span>, <span class="fl">1.4</span>, <span class="fl">7.0</span>, <span class="fl">0.95</span>)</span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>ax.annotate(<span class="st">""</span>, xy<span class="op">=</span>(<span class="fl">3.8</span>, <span class="fl">0.5</span>), xytext<span class="op">=</span>(<span class="fl">6.2</span>, <span class="fl">0.5</span>),</span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>            arrowprops<span class="op">=</span><span class="bu">dict</span>(arrowstyle<span class="op">=</span><span class="st">"&lt;|-|&gt;"</span>, lw<span class="op">=</span><span class="fl">1.0</span>, color<span class="op">=</span><span class="st">"0.45"</span>, ls<span class="op">=</span><span class="st">"--"</span>))</span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="fl">5.0</span>, <span class="fl">0.68</span>, <span class="st">"vérification"</span>, ha<span class="op">=</span><span class="st">"center"</span>, fontsize<span class="op">=</span><span class="dv">8</span>, color<span class="op">=</span><span class="st">"0.3"</span>)</span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="fl">1.7</span>, <span class="fl">6.55</span>, <span class="st">"Géométrie de la déformation"</span>, ha<span class="op">=</span><span class="st">"center"</span>, fontsize<span class="op">=</span><span class="dv">9</span>, style<span class="op">=</span><span class="st">"italic"</span>)</span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="fl">8.3</span>, <span class="fl">6.55</span>, <span class="st">"Efforts internes"</span>, ha<span class="op">=</span><span class="st">"center"</span>, fontsize<span class="op">=</span><span class="dv">9</span>, style<span class="op">=</span><span class="st">"italic"</span>)</span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a>Les grandes étapes, dans l'ordre du cours :</span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Mouvement et cinématique** (séance 3). On décrit où va chaque point matériel : $\mathbf{x} = \boldsymbol{\chi}(\mathbf{X}, t)$, où $\mathbf{X}$ repère un point dans la configuration de référence et $\mathbf{x}$ sa position actuelle. L'objet central est le **gradient de transformation** $\mathbf{F} = \partial \mathbf{x} / \partial \mathbf{X}$, qui contient toute l'information locale sur la déformation *et* la rotation.</span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Déformations** (séance 4). On sépare ce qui change les longueurs et les angles (la déformation) de ce qui ne les change pas (la rotation rigide). Il existe plusieurs mesures de déformation ; elles coïncident toutes avec le tenseur des petites déformations $\boldsymbol{\varepsilon}$ quand les déformations et les rotations sont petites.</span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Contraintes et lois de bilan** (séance 5). On décrit les efforts internes par un tenseur des contraintes, et on écrit la conservation de la masse et de la quantité de mouvement. En grandes déformations, il faut préciser sur quelle configuration (de référence ou actuelle) on mesure les forces et les surfaces, d'où plusieurs tenseurs de contrainte (Cauchy, Piola-Kirchhoff).</span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**Thermodynamique et lois de comportement** (séance 6). La loi de comportement relie la contrainte à la déformation ; c'est elle qui distingue l'acier du caoutchouc. La thermodynamique et le principe d'objectivité limitent fortement la forme qu'elle peut prendre.</span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a><span class="ss">5. </span>**Problème aux limites** (séances 2 et 9). En combinant les équations précédentes avec les conditions aux limites, on obtient un système d'équations aux dérivées partielles pour les champs inconnus.</span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a><span class="ss">6. </span>**Solution** : analytique pour des géométries et des chargements simples (on en fera plusieurs), numérique (éléments finis) dans les autres cas. Les deux approches se complètent : la solution analytique sert à comprendre et à vérifier, la simulation permet de traiter des cas réalistes.</span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a><span class="ss">7. </span>**Applications** (séances 8 à 11) : matériaux hyperélastiques, instabilités, biomécanique, robotique souple, origami et kirigami, métamatériaux.</span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>**Théorie ou simulation ?** Un logiciel d'éléments finis résout exactement les mêmes équations que celles que nous écrirons au tableau, avec les mêmes hypothèses. Il ne peut pas corriger une loi de comportement inadaptée ni détecter seul qu'une hypothèse de petites déformations est violée. Comprendre la théorie, c'est savoir **choisir le bon modèle** et **juger si la réponse d'un logiciel est plausible**.</span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a><span class="fu">## Linéaire ou non linéaire ? {#sec-nonlinearites}</span></span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>Un problème de mécanique des solides est **linéaire** si doubler les charges double la réponse. Trois sources peuvent briser cette proportionnalité :</span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Source <span class="pp">|</span> Origine <span class="pp">|</span> Exemples <span class="pp">|</span></span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Géométrique** <span class="pp">|</span> Grands déplacements ou grandes rotations : la géométrie change de façon importante sous chargement <span class="pp">|</span> Membrane gonflable, flambement d'une tige, câble <span class="pp">|</span></span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Matérielle** <span class="pp">|</span> La loi de comportement n'est pas linéaire <span class="pp">|</span> Caoutchouc, tissus biologiques, plasticité <span class="pp">|</span></span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> **Conditions aux limites** <span class="pp">|</span> La zone d'application des charges dépend de la solution <span class="pp">|</span> Contact (pneu sur la route), pression qui suit la surface déformée <span class="pp">|</span></span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a>L'élasticité linéaire, qu'on reverra en détail à la séance 2, néglige les trois. Dans ce cours, on étudiera surtout les deux premières sources de non-linéarité.</span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a>::: {.callout-tip title="Exemple résolu – Traction d'un élastique : linéaire ou non ?"}</span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a>Un élastique en caoutchouc naturel est étiré en traction simple. Notons $\lambda = \ell / L$ l'**élongation** (longueur actuelle divisée par la longueur initiale) et $P$ la **contrainte nominale** (force divisée par l'aire *initiale* de la section).</span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a>*Modèle linéaire (loi de Hooke).* Avec la déformation $\varepsilon = \lambda - 1$ et le module d'Young $E$ :</span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>P_{\text{lin}} = E\,(\lambda - 1).</span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a>$$ {#eq-hooke-1d}</span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a>*Modèle néo-hookéen (séance 8).* Pour un matériau incompressible de module de cisaillement $\mu$, on montrera que</span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a>P_{\text{NH}} = \mu \left( \lambda - \frac{1}{\lambda^{2}} \right).</span>
+<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a>$$ {#eq-nh-1d}</span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a>En petites déformations ($\lambda = 1 + \varepsilon$, $|\varepsilon| \ll 1$), $\lambda^{-2} \approx 1 - 2\varepsilon$, donc $P_{\text{NH}} \approx 3\mu\,\varepsilon$ : les deux modèles coïncident si $E = 3\mu$ (matériau incompressible, $\nu = 1/2$). Comparons-les sur une plage réaliste, avec un module de cisaillement de l'ordre de $\mu = 0{,}5$ MPa, ordre de grandeur typique d'un caoutchouc souple.</span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-elastique</span></span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Traction et compression d'un caoutchouc : loi de Hooke et modèle néo-hookéen. Les deux modèles coïncident près de $\\lambda = 1$, puis divergent. En compression, la loi de Hooke prédit qu'une contrainte finie suffit pour écraser le matériau jusqu'à une épaisseur nulle ($\\lambda \\to 0$), ce qui est physiquement absurde."</span></span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a>mu <span class="op">=</span> <span class="fl">0.5e6</span>          <span class="co"># module de cisaillement [Pa]</span></span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a>E <span class="op">=</span> <span class="dv">3</span> <span class="op">*</span> mu          <span class="co"># module d'Young équivalent en petites déformations [Pa]</span></span>
+<span id="cb3-156"><a href="#cb3-156" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-157"><a href="#cb3-157" aria-hidden="true" tabindex="-1"></a>lam <span class="op">=</span> np.linspace(<span class="fl">0.25</span>, <span class="fl">4.0</span>, <span class="dv">400</span>)          <span class="co"># élongation [-]</span></span>
+<span id="cb3-158"><a href="#cb3-158" aria-hidden="true" tabindex="-1"></a>P_lin <span class="op">=</span> E <span class="op">*</span> (lam <span class="op">-</span> <span class="dv">1</span>)                      <span class="co"># Hooke [Pa]</span></span>
+<span id="cb3-159"><a href="#cb3-159" aria-hidden="true" tabindex="-1"></a>P_nh <span class="op">=</span> mu <span class="op">*</span> (lam <span class="op">-</span> <span class="dv">1</span> <span class="op">/</span> lam<span class="op">**</span><span class="dv">2</span>)             <span class="co"># néo-hookéen [Pa]</span></span>
+<span id="cb3-160"><a href="#cb3-160" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-161"><a href="#cb3-161" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="dv">4</span>))</span>
+<span id="cb3-162"><a href="#cb3-162" aria-hidden="true" tabindex="-1"></a>ax.plot(lam, P_lin <span class="op">/</span> <span class="fl">1e6</span>, label<span class="op">=</span><span class="st">"Hooke : $E(</span><span class="ch">\\</span><span class="st">lambda-1)$"</span>)</span>
+<span id="cb3-163"><a href="#cb3-163" aria-hidden="true" tabindex="-1"></a>ax.plot(lam, P_nh <span class="op">/</span> <span class="fl">1e6</span>, label<span class="op">=</span><span class="st">"Néo-hookéen : $</span><span class="ch">\\</span><span class="st">mu(</span><span class="ch">\\</span><span class="st">lambda-</span><span class="ch">\\</span><span class="st">lambda^{-2})$"</span>)</span>
+<span id="cb3-164"><a href="#cb3-164" aria-hidden="true" tabindex="-1"></a>ax.axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"0.6"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)<span class="op">;</span> ax.axvline(<span class="dv">1</span>, color<span class="op">=</span><span class="st">"0.6"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb3-165"><a href="#cb3-165" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"Élongation $</span><span class="ch">\\</span><span class="st">lambda$ [-]"</span>)</span>
+<span id="cb3-166"><a href="#cb3-166" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"Contrainte nominale $P$ [MPa]"</span>)</span>
+<span id="cb3-167"><a href="#cb3-167" aria-hidden="true" tabindex="-1"></a>ax.set_ylim(<span class="op">-</span><span class="dv">8</span>, <span class="dv">5</span>)</span>
+<span id="cb3-168"><a href="#cb3-168" aria-hidden="true" tabindex="-1"></a>ax.legend()<span class="op">;</span> ax.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)</span>
+<span id="cb3-169"><a href="#cb3-169" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span>
+<span id="cb3-170"><a href="#cb3-170" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-171"><a href="#cb3-171" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l <span class="kw">in</span> (<span class="fl">1.05</span>, <span class="fl">2.0</span>, <span class="fl">4.0</span>):</span>
+<span id="cb3-172"><a href="#cb3-172" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"lambda = </span><span class="sc">{</span>l<span class="sc">:4.2f}</span><span class="ss"> :  P_lin = </span><span class="sc">{</span>E<span class="op">*</span>(l<span class="op">-</span><span class="dv">1</span>)<span class="op">/</span><span class="fl">1e6</span><span class="sc">:6.3f}</span><span class="ss"> MPa,  "</span></span>
+<span id="cb3-173"><a href="#cb3-173" aria-hidden="true" tabindex="-1"></a>          <span class="ss">f"P_NH = </span><span class="sc">{</span>mu<span class="op">*</span>(l<span class="op">-</span><span class="dv">1</span><span class="op">/</span>l<span class="op">**</span><span class="dv">2</span>)<span class="op">/</span><span class="fl">1e6</span><span class="sc">:6.3f}</span><span class="ss"> MPa"</span>)</span>
+<span id="cb3-174"><a href="#cb3-174" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb3-175"><a href="#cb3-175" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-176"><a href="#cb3-176" aria-hidden="true" tabindex="-1"></a>À 5 % d'allongement, les deux modèles diffèrent de quelques pour cent ; à $\lambda = 2$ ou $\lambda = 4$, ce n'est plus du tout le cas. Notez aussi que la courbe néo-hookéenne n'est même pas qualitativement juste à grande élongation : un vrai caoutchouc se raidit près de la rupture. On verra à la séance 8 des modèles qui capturent ce raidissement (Gent, Arruda-Boyce, Ogden).</span>
+<span id="cb3-177"><a href="#cb3-177" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-178"><a href="#cb3-178" aria-hidden="true" tabindex="-1"></a>::: {.callout-important title="Hypothèse linéaire"}</span>
+<span id="cb3-179"><a href="#cb3-179" aria-hidden="true" tabindex="-1"></a>La loi de Hooke combine deux hypothèses distinctes : une **mesure de déformation linéaire** ($\varepsilon = \lambda - 1$) et une **relation linéaire** entre cette déformation et la contrainte. Le cours traite les deux séparément : la première dans les séances 3 et 4, la seconde dans les séances 6 et 8.</span>
+<span id="cb3-180"><a href="#cb3-180" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-181"><a href="#cb3-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-182"><a href="#cb3-182" aria-hidden="true" tabindex="-1"></a><span class="fu">## Notation indicielle {#sec-notation}</span></span>
+<span id="cb3-183"><a href="#cb3-183" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-184"><a href="#cb3-184" aria-hidden="true" tabindex="-1"></a>Nous utiliserons une notation compacte pour écrire les équations en trois dimensions. On travaille dans une base orthonormée fixe $<span class="sc">\{</span>\mathbf{e}_1, \mathbf{e}_2, \mathbf{e}_3<span class="sc">\}</span>$ ; un vecteur s'écrit $\mathbf{u} = u_1\mathbf{e}_1 + u_2\mathbf{e}_2 + u_3\mathbf{e}_3$, et on le désigne simplement par ses composantes $u_i$, avec $i \in <span class="sc">\{</span>1, 2, 3<span class="sc">\}</span>$.</span>
+<span id="cb3-185"><a href="#cb3-185" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-186"><a href="#cb3-186" aria-hidden="true" tabindex="-1"></a><span class="fu">### Convention de sommation d'Einstein</span></span>
+<span id="cb3-187"><a href="#cb3-187" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-188"><a href="#cb3-188" aria-hidden="true" tabindex="-1"></a>::: {.callout-note}</span>
+<span id="cb3-189"><a href="#cb3-189" aria-hidden="true" tabindex="-1"></a>**Règle.** Un indice répété **deux fois** dans un même terme est sommé de 1 à 3. Un indice ne peut **jamais** apparaître plus de deux fois dans un terme.</span>
+<span id="cb3-190"><a href="#cb3-190" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-191"><a href="#cb3-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-192"><a href="#cb3-192" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-193"><a href="#cb3-193" aria-hidden="true" tabindex="-1"></a>a_i b_i = a_1 b_1 + a_2 b_2 + a_3 b_3 = \mathbf{a} \cdot \mathbf{b},</span>
+<span id="cb3-194"><a href="#cb3-194" aria-hidden="true" tabindex="-1"></a>\qquad</span>
+<span id="cb3-195"><a href="#cb3-195" aria-hidden="true" tabindex="-1"></a>A_{ij} x_j = \sum_{j=1}^{3} A_{ij} x_j = (\mathbf{A}\mathbf{x})_i .</span>
+<span id="cb3-196"><a href="#cb3-196" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-197"><a href="#cb3-197" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-198"><a href="#cb3-198" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Un indice sommé est **muet** : on peut le renommer librement ($a_i b_i = a_k b_k$).</span>
+<span id="cb3-199"><a href="#cb3-199" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Un indice non sommé est **libre** : il doit apparaître dans **chaque** terme de l'équation, et l'équation en représente trois (une par valeur de l'indice). Ainsi $y_i = A_{ij} x_j$ représente trois équations ; $\sigma_{ij} = \lambda\,\varepsilon_{kk}\,\delta_{ij} + 2\mu\,\varepsilon_{ij}$ en représente neuf.</span>
+<span id="cb3-200"><a href="#cb3-200" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-201"><a href="#cb3-201" aria-hidden="true" tabindex="-1"></a><span class="fu">### Symbole de Kronecker et symbole de permutation</span></span>
+<span id="cb3-202"><a href="#cb3-202" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-203"><a href="#cb3-203" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-204"><a href="#cb3-204" aria-hidden="true" tabindex="-1"></a>\delta_{ij} = \begin{cases} 1 &amp; \text{si } i = j <span class="sc">\\</span> 0 &amp; \text{si } i \neq j \end{cases}</span>
+<span id="cb3-205"><a href="#cb3-205" aria-hidden="true" tabindex="-1"></a>\qquad\qquad</span>
+<span id="cb3-206"><a href="#cb3-206" aria-hidden="true" tabindex="-1"></a>\epsilon_{ijk} = \begin{cases}</span>
+<span id="cb3-207"><a href="#cb3-207" aria-hidden="true" tabindex="-1"></a>+1 &amp; \text{si } (i,j,k) \text{ est une permutation paire de } (1,2,3) <span class="sc">\\</span></span>
+<span id="cb3-208"><a href="#cb3-208" aria-hidden="true" tabindex="-1"></a>-1 &amp; \text{si c'est une permutation impaire} <span class="sc">\\</span></span>
+<span id="cb3-209"><a href="#cb3-209" aria-hidden="true" tabindex="-1"></a>\phantom{+}0 &amp; \text{si deux indices sont égaux}</span>
+<span id="cb3-210"><a href="#cb3-210" aria-hidden="true" tabindex="-1"></a>\end{cases}</span>
+<span id="cb3-211"><a href="#cb3-211" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-212"><a href="#cb3-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-213"><a href="#cb3-213" aria-hidden="true" tabindex="-1"></a>Le symbole de Kronecker $\delta_{ij}$ représente les composantes du tenseur identité $\mathbf{I}$ ; il « remplace » un indice : $\delta_{ij} u_j = u_i$, et $\delta_{ii} = 3$. Le symbole de permutation sert à écrire le produit vectoriel et le déterminant :</span>
+<span id="cb3-214"><a href="#cb3-214" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-215"><a href="#cb3-215" aria-hidden="true" tabindex="-1"></a>(\mathbf{a} \times \mathbf{b})_i = \epsilon_{ijk}\, a_j\, b_k,</span>
+<span id="cb3-216"><a href="#cb3-216" aria-hidden="true" tabindex="-1"></a>\qquad</span>
+<span id="cb3-217"><a href="#cb3-217" aria-hidden="true" tabindex="-1"></a>\det \mathbf{A} = \epsilon_{ijk}\, A_{1i} A_{2j} A_{3k}.</span>
+<span id="cb3-218"><a href="#cb3-218" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-219"><a href="#cb3-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-220"><a href="#cb3-220" aria-hidden="true" tabindex="-1"></a>Une identité très utile (à savoir retrouver) :</span>
+<span id="cb3-221"><a href="#cb3-221" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-222"><a href="#cb3-222" aria-hidden="true" tabindex="-1"></a>\epsilon_{ijk}\,\epsilon_{imn} = \delta_{jm}\delta_{kn} - \delta_{jn}\delta_{km}.</span>
+<span id="cb3-223"><a href="#cb3-223" aria-hidden="true" tabindex="-1"></a>$$ {#eq-epsilon-delta}</span>
+<span id="cb3-224"><a href="#cb3-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-225"><a href="#cb3-225" aria-hidden="true" tabindex="-1"></a><span class="fu">### Dérivées : la virgule</span></span>
+<span id="cb3-226"><a href="#cb3-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-227"><a href="#cb3-227" aria-hidden="true" tabindex="-1"></a>On note une dérivée partielle par rapport à une coordonnée par une virgule : $u_{i,j} = \partial u_i / \partial x_j$. Avec la convention de sommation :</span>
+<span id="cb3-228"><a href="#cb3-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-229"><a href="#cb3-229" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Opérateur <span class="pp">|</span> Notation tensorielle <span class="pp">|</span> Notation indicielle <span class="pp">|</span></span>
+<span id="cb3-230"><a href="#cb3-230" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span>:--<span class="pp">|</span></span>
+<span id="cb3-231"><a href="#cb3-231" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Gradient d'un scalaire <span class="pp">|</span> $\nabla \phi$ <span class="pp">|</span> $\phi_{,i}$ <span class="pp">|</span></span>
+<span id="cb3-232"><a href="#cb3-232" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Gradient d'un vecteur <span class="pp">|</span> $\nabla \mathbf{u}$ <span class="pp">|</span> $u_{i,j}$ <span class="pp">|</span></span>
+<span id="cb3-233"><a href="#cb3-233" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Divergence d'un vecteur <span class="pp">|</span> $\nabla \cdot \mathbf{u}$ <span class="pp">|</span> $u_{i,i}$ <span class="pp">|</span></span>
+<span id="cb3-234"><a href="#cb3-234" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Divergence d'un tenseur <span class="pp">|</span> $\nabla \cdot \boldsymbol{\sigma}$ <span class="pp">|</span> $\sigma_{ij,j}$ <span class="pp">|</span></span>
+<span id="cb3-235"><a href="#cb3-235" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Laplacien <span class="pp">|</span> $\nabla^2 \mathbf{u}$ <span class="pp">|</span> $u_{i,jj}$ <span class="pp">|</span></span>
+<span id="cb3-236"><a href="#cb3-236" aria-hidden="true" tabindex="-1"></a><span class="pp">|</span> Rotationnel <span class="pp">|</span> $\nabla \times \mathbf{u}$ <span class="pp">|</span> $\epsilon_{ijk}\, u_{k,j}$ <span class="pp">|</span></span>
+<span id="cb3-237"><a href="#cb3-237" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-238"><a href="#cb3-238" aria-hidden="true" tabindex="-1"></a>Enfin, le **théorème de la divergence** (Gauss), que nous utiliserons pour passer d'un bilan sur un volume à une équation locale, s'écrit pour un champ tensoriel $T_{ij}$ défini dans un volume $V$ de frontière $\partial V$ et de normale extérieure $n_j$ :</span>
+<span id="cb3-239"><a href="#cb3-239" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb3-240"><a href="#cb3-240" aria-hidden="true" tabindex="-1"></a>\int_{\partial V} T_{ij}\, n_j \,\mathrm{d}A = \int_{V} T_{ij,j}\, \mathrm{d}V .</span>
+<span id="cb3-241"><a href="#cb3-241" aria-hidden="true" tabindex="-1"></a>$$ {#eq-divergence}</span>
+<span id="cb3-242"><a href="#cb3-242" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-243"><a href="#cb3-243" aria-hidden="true" tabindex="-1"></a>::: {.callout-warning title="Attention"}</span>
+<span id="cb3-244"><a href="#cb3-244" aria-hidden="true" tabindex="-1"></a>Une expression comme $a_i b_i c_i$ n'a **pas de sens** en notation indicielle (indice répété trois fois). De même, $a_i + b_j$ est incorrect : les indices libres doivent être les mêmes dans tous les termes.</span>
+<span id="cb3-245"><a href="#cb3-245" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb3-246"><a href="#cb3-246" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-247"><a href="#cb3-247" aria-hidden="true" tabindex="-1"></a><span class="fu">### Exercices de notation</span></span>
+<span id="cb3-248"><a href="#cb3-248" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-249"><a href="#cb3-249" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Développez $\sigma_{ij} n_j$ pour $i = 1$.</span>
+<span id="cb3-250"><a href="#cb3-250" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Montrez que $\delta_{ij}\delta_{jk} = \delta_{ik}$ et que $\epsilon_{ijk}\,\delta_{jk} = 0$.</span>
+<span id="cb3-251"><a href="#cb3-251" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>À l'aide de l'@eq-epsilon-delta, montrez que $\mathbf{a} \times (\mathbf{b} \times \mathbf{c}) = (\mathbf{a}\cdot\mathbf{c})\,\mathbf{b} - (\mathbf{a}\cdot\mathbf{b})\,\mathbf{c}$.</span>
+<span id="cb3-252"><a href="#cb3-252" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Soit $\varepsilon_{ij} = \tfrac{1}{2}(u_{i,j} + u_{j,i})$. Calculez $\varepsilon_{kk}$ et interprétez le résultat.</span>
+<span id="cb3-253"><a href="#cb3-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-254"><a href="#cb3-254" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">details</span><span class="ot"> class</span><span class="op">=</span><span class="st">"solution"</span><span class="dt">&gt;</span></span>
+<span id="cb3-255"><a href="#cb3-255" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">summary</span><span class="dt">&gt;</span>Solutions<span class="dt">&lt;/</span><span class="kw">summary</span><span class="dt">&gt;</span></span>
+<span id="cb3-256"><a href="#cb3-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-257"><a href="#cb3-257" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>$\sigma_{1j} n_j = \sigma_{11} n_1 + \sigma_{12} n_2 + \sigma_{13} n_3$ : c'est la première composante du vecteur contrainte sur une facette de normale $\mathbf{n}$.</span>
+<span id="cb3-258"><a href="#cb3-258" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>$\delta_{ij}\delta_{jk}$ : la somme sur $j$ ne garde que $j = i$, d'où $\delta_{ik}$. Pour $\epsilon_{ijk}\delta_{jk} = \epsilon_{ijj}$ : deux indices égaux, donc zéro.</span>
+<span id="cb3-259"><a href="#cb3-259" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>$<span class="co">[</span><span class="ot">\mathbf{a}\times(\mathbf{b}\times\mathbf{c})</span><span class="co">]</span>_i = \epsilon_{ijk} a_j \epsilon_{kmn} b_m c_n = \epsilon_{kij}\epsilon_{kmn} a_j b_m c_n = (\delta_{im}\delta_{jn} - \delta_{in}\delta_{jm}) a_j b_m c_n = b_i (a_j c_j) - c_i (a_j b_j)$.</span>
+<span id="cb3-260"><a href="#cb3-260" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>$\varepsilon_{kk} = u_{k,k} = \nabla\cdot\mathbf{u}$ : en petites déformations, c'est la variation relative de volume.</span>
+<span id="cb3-261"><a href="#cb3-261" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-262"><a href="#cb3-262" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">details</span><span class="dt">&gt;</span></span>
+<span id="cb3-263"><a href="#cb3-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-264"><a href="#cb3-264" aria-hidden="true" tabindex="-1"></a><span class="fu">## Pour la prochaine séance</span></span>
+<span id="cb3-265"><a href="#cb3-265" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-266"><a href="#cb3-266" aria-hidden="true" tabindex="-1"></a>À la séance 2, on écrit les **15 équations à 15 inconnues** de l'élasticité linéaire, on résout deux problèmes classiques et on montre précisément où cette théorie échoue. Révisez d'ici là la notion de contrainte et la loi de Hooke vues en résistance des matériaux.</span>
+</code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>MEC6401 · Polytechnique Montréal · Hiver 2027</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

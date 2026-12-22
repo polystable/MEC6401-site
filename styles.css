@@ -1,0 +1,35 @@
+/* MEC6401 – styles complémentaires
+   Conventions des encadrés (callouts) utilisées dans toutes les notes :
+   - callout-important + titre « Hypothèse linéaire » : endroit précis où une hypothèse
+     de linéarisation est faite (on y reviendra en grandes déformations) ;
+   - callout-tip + titre « Exemple résolu » : exemple analytique et numérique ;
+   - callout-warning + titre « Attention » : piège fréquent ;
+   - callout-note : remarque, rappel ou complément.
+*/
+
+/* Solutions repliables des exercices */
+details.solution {
+  border-left: 3px solid #2e7d32;
+  padding: 0.4em 0.8em;
+  margin: 0.8em 0;
+  background: #f5faf5;
+}
+details.solution summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Tableau « en bref » en tête de chapitre */
+.en-bref {
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 0.6em 1em;
+  background: #f8f9fa;
+  margin-bottom: 1.2em;
+}
+.en-bref ul { margin-bottom: 0; }
+
+/* Équations un peu plus aérées */
+mjx-container[display="true"] {
+  margin: 0.9em 0 !important;
+}
