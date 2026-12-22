@@ -191,16 +191,5 @@
       "Accueil",
       "Mise en route"
     ]
-  },
-  {
-    "objectID": "mise-en-route.html#en-cas-de-problème",
-    "href": "mise-en-route.html#en-cas-de-problème",
-    "title": "Mise en route",
-    "section": "5 En cas de problème",
-    "text": "5 En cas de problème\n\nVérifiez que l’environnement est activé : le nom (mec6401) doit apparaître au début de la ligne de commande.\nCopiez le message d’erreur complet.\nPosez la question sur le forum Moodle du cours en indiquant votre système d’exploitation et la commande lancée.",
-    "crumbs": [
-      "Accueil",
-      "Mise en route"
-    ]
   }
 ]
