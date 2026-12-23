@@ -76,7 +76,7 @@
     "href": "index.html",
     "title": "MEC6401 – Mécanique des corps déformables",
     "section": "",
-    "text": "En bref\n\nSéances : le lundi, 3 h, 13 séances (du 11 janvier au 12 avril 2027).\nFormat : tout se fait au tableau. Ces notes reprennent la matière, avec des exemples résolus analytiquement et numériquement (Python).\nÉvaluation : devoirs 10 %, contrôle périodique 25 %, projet 30 %, examen final 35 %.\nPlan de cours : disponible sur Moodle",
+    "text": "Contact: Professeur David Mélançon (david.melancon@polymtl.ca)",
     "crumbs": [
       "Accueil",
       "MEC6401 – Mécanique des corps déformables"
@@ -109,7 +109,7 @@
     "href": "index.html#évaluation",
     "title": "MEC6401 – Mécanique des corps déformables",
     "section": "Évaluation",
-    "text": "Évaluation\n\n\n\n\n\n\n\n\nÉvaluation\nPoids\nDate(s)\n\n\n\n\nDevoirs 1, 2, 3 et 4 (4 × 2,5 %)\n10 %\n1er février, 15 février, 22 mars, 2 avril (23 h 59)\n\n\nContrôle périodique (en classe, 3 h)\n25 %\n22 février\n\n\nProjet en équipe de deux\n30 %\nproposition 8 mars (5 %), présentation 5 avril (10 %), rapport et code 16 avril (15 %)\n\n\nExamen final (en classe, 3 h)\n35 %\n12 avril\n\n\n\n\n\n\n\n\n\nAvertissementAttention\n\n\n\nCertains problèmes des devoirs seront repris tels quels au contrôle périodique et à l’examen final. L’usage d’outils d’IA générative est permis pour les devoirs s’il est déclaré, mais c’est votre compréhension qui sera évaluée en classe.\n\n\nAu contrôle périodique et à l’examen final, aucune documentation n’est permise. Un aide-mémoire est fourni, et la calculatrice non programmable est autorisée. L’examen final porte sur les séances 1 à 10.",
+    "text": "Évaluation\n\n\n\n\n\n\n\n\nÉvaluation\nPoids\nDate(s)\n\n\n\n\nDevoirs 1, 2, 3 et 4 (4 × 2,5 %)\n10 %\n1er février, 15 février, 22 mars, 5 avril (23 h 59)\n\n\nContrôle périodique (en classe, 3 h)\n25 %\n22 février\n\n\nProjet en équipe de deux\n30 %\nproposition 8 mars (5 %), présentation 5 avril (10 %), rapport et code 16 avril (15 %)\n\n\nExamen final (en classe, 3 h)\n35 %\n12 avril\n\n\n\n\n\n\n\n\n\nAvertissementAttention\n\n\n\nCertains problèmes des devoirs seront repris tels quels au contrôle périodique et à l’examen final. L’usage d’outils d’IA générative est permis pour les devoirs s’il est déclaré, mais c’est votre compréhension qui sera évaluée en classe.\n\n\nAu contrôle périodique et à l’examen final, aucune documentation n’est permise. Un aide-mémoire est fourni, et la calculatrice non programmable est autorisée. L’examen final porte sur les séances 1 à 10.",
     "crumbs": [
       "Accueil",
       "MEC6401 – Mécanique des corps déformables"
@@ -131,7 +131,7 @@
     "href": "index.html#utilisation-de-lintelligence-artificielle",
     "title": "MEC6401 – Mécanique des corps déformables",
     "section": "Utilisation de l’intelligence artificielle",
-    "text": "Utilisation de l’intelligence artificielle\nCe site et ces notes ont été préparés avec l’aide de Claude, un assistant d’intelligence artificielle d’Anthropic, pour la rédaction, les figures, le code et la mise en page. Le professeur en a défini le contenu et en demeure responsable. Si vous trouvez une erreur, signalez-la-lui.",
+    "text": "Utilisation de l’intelligence artificielle\nLa première ébauche de ce site et ces notes a été co-construite avec Claude Code OPUS 5.6. Chaque page a ensuite été revue et modifiée manuellement par le professeur Mélançon. Il demeure responsable de son contenu. Si vous trouvez une erreur, signalez-la-lui.",
     "crumbs": [
       "Accueil",
       "MEC6401 – Mécanique des corps déformables"

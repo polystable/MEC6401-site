@@ -1,4 +1,4 @@
-/* MEC6401 – styles complémentaires
+/* Style commun des sites de cours – compléments au thème de Quarto
    Conventions des encadrés (callouts) utilisées dans toutes les notes :
    - callout-important + titre « Hypothèse linéaire » : endroit précis où une hypothèse
      de linéarisation est faite (on y reviendra en grandes déformations) ;
@@ -19,7 +19,7 @@ details.solution summary {
   cursor: pointer;
 }
 
-/* Tableau « en bref » en tête de chapitre */
+/* Encadré « En bref » ou « Objectifs » en tête de page */
 .en-bref {
   border: 1px solid #dee2e6;
   border-radius: 6px;
