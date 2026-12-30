@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://polystable.github.io/MEC6401-site/cours/01-introduction-generale.html</loc>
-    <lastmod>2026-12-29T17:02:23.621Z</lastmod>
-  </url>
-  <url>
-    <loc>https://polystable.github.io/MEC6401-site/index.html</loc>
-    <lastmod>2026-12-29T17:02:23.620Z</lastmod>
+    <loc>https://polystable.github.io/MEC6401-site/devoirs/devoir-1.html</loc>
+    <lastmod>2026-12-30T11:54:48.470Z</lastmod>
   </url>
   <url>
     <loc>https://polystable.github.io/MEC6401-site/mise-en-route.html</loc>
-    <lastmod>2026-12-29T17:02:23.620Z</lastmod>
+    <lastmod>2026-12-30T11:54:48.466Z</lastmod>
+  </url>
+  <url>
+    <loc>https://polystable.github.io/MEC6401-site/index.html</loc>
+    <lastmod>2026-12-30T11:54:48.466Z</lastmod>
+  </url>
+  <url>
+    <loc>https://polystable.github.io/MEC6401-site/cours/01-introduction-generale.html</loc>
+    <lastmod>2026-12-30T11:54:48.467Z</lastmod>
   </url>
 </urlset>

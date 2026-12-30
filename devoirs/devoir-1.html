@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr" xml:lang="fr"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Devoir 1 – Élasticité linéaire et ses limites – MEC6401 – Mécanique des corps déformables</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../cours/01-introduction-generale.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-37909932808ea686c38e3f92d77260f7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Pas de résultats",
+    "search-matching-documents-text": "documents trouvés",
+    "search-copy-link-title": "Copier le lien vers la recherche",
+    "search-hide-matches-text": "Cacher les correspondances additionnelles",
+    "search-more-match-text": "correspondance de plus dans ce document",
+    "search-more-matches-text": "correspondances de plus dans ce document",
+    "search-clear-button-title": "Effacer",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Annuler",
+    "search-submit-button-title": "Envoyer",
+    "search-label": "Recherche"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../style/style-cours.css">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Aller au contenu principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">MEC6401 – Mécanique des corps déformables</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Basculer la navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Accueil</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../mise-en-route.html"> 
+<span class="menu-text">Mise en route</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Recherche"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Barre d'outils">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Basculer la barre latérale" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Fil d'Ariane"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../devoirs/devoir-1.html">Devoirs et projet</a></li><li class="breadcrumb-item"><a href="../devoirs/devoir-1.html">Devoir 1 – Élasticité linéaire et ses limites</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Recherche" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Recherche"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">MEC6401 – Mécanique des corps déformables</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../mise-en-route.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Mise en route</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Partie I – Fondements</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cours/01-introduction-generale.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 1 – Introduction générale à la mécanique des corps déformables</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Devoirs et projet</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../devoirs/devoir-1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Devoir 1 – Élasticité linéaire et ses limites</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table des matières</h2>
+   
+  <ul>
+  <li><a href="#problème-1-notation-indicielle" id="toc-problème-1-notation-indicielle" class="nav-link active" data-scroll-target="#problème-1-notation-indicielle">Problème 1 – Notation indicielle</a></li>
+  <li><a href="#problème-2-doù-vient-le-facteur-3" id="toc-problème-2-doù-vient-le-facteur-3" class="nav-link" data-scroll-target="#problème-2-doù-vient-le-facteur-3">Problème 2 – D’où vient le facteur 3 ?</a>
+  <ul class="collapse">
+  <li><a href="#partie-a-plaque-infinie-à-la-main" id="toc-partie-a-plaque-infinie-à-la-main" class="nav-link" data-scroll-target="#partie-a-plaque-infinie-à-la-main">Partie A – Plaque infinie, à la main</a></li>
+  <li><a href="#partie-b-plaque-de-largeur-finie-par-éléments-finis" id="toc-partie-b-plaque-de-largeur-finie-par-éléments-finis" class="nav-link" data-scroll-target="#partie-b-plaque-de-largeur-finie-par-éléments-finis">Partie B – Plaque de largeur finie, par éléments finis</a></li>
+  </ul></li>
+  <li><a href="#problème-3-la-pale-qui-tourne" id="toc-problème-3-la-pale-qui-tourne" class="nav-link" data-scroll-target="#problème-3-la-pale-qui-tourne">Problème 3 – La pale qui tourne</a></li>
+  <li><a href="#références" id="toc-références" class="nav-link" data-scroll-target="#références">Références</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Autres formats</h2><ul><li><a href="devoir-1.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Fil d'Ariane"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../devoirs/devoir-1.html">Devoirs et projet</a></li><li class="breadcrumb-item"><a href="../devoirs/devoir-1.html">Devoir 1 – Élasticité linéaire et ses limites</a></li></ol></nav>
+<div class="quarto-title">
+<div class="quarto-title-block"><div><h1 class="title">Devoir 1 – Élasticité linéaire et ses limites</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">Matière : séances 1 et 2 · À remettre le lundi 1<sup>er</sup> février 2027, 23 h 59</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="en-bref">
+<p><strong>Ce que ce devoir évalue</strong></p>
+<ul>
+<li>Manipuler la <strong>notation indicielle</strong> sans revenir aux composantes.</li>
+<li>Résoudre un problème aux limites en élasticité linéaire, par <strong>superposition</strong> et par identification de constantes.</li>
+<li>Comprendre d’où viennent les <strong>facteurs de concentration de contrainte</strong> des tableaux, et vérifier leur domaine de validité par <strong>éléments finis</strong>.</li>
+<li>Reconnaître une déformation <strong>fictive</strong> due à une rotation finie.</li>
+</ul>
+</div>
+<p><strong>Consignes.</strong> Travail individuel, à remettre sur Moodle en format PDF, avec le code Python des questions numériques. Retard : 10 % par jour. L’usage d’outils d’IA générative est permis s’il est <strong>déclaré</strong> (outil et nature de l’aide). Montrez toutes les étapes et indiquez les unités. Certains problèmes seront repris tels quels au contrôle périodique ou à l’examen final.</p>
+<section id="problème-1-notation-indicielle" class="level2">
+<h2 class="anchored" data-anchor-id="problème-1-notation-indicielle">Problème 1 – Notation indicielle</h2>
+<ol type="a">
+<li><p>Pour chaque expression, dites si elle est valide. Si oui, donnez les indices libres et le nombre d’équations qu’elle représente en 3D. Sinon, expliquez l’erreur. <span class="math display">\[
+\text{(i) } t_i = \sigma_{ij}n_j \qquad \text{(ii) } c_i = A_{ij}b_i \qquad \text{(iii) } w = \tfrac{1}{2}\sigma_{ij}\varepsilon_{ij} \qquad \text{(iv) } d_i = A_{ij}B_{jj}c_j
+\]</span></p></li>
+<li><p>Montrez que, si <span class="math inline">\(\sigma_{ij} = \sigma_{ji}\)</span>, alors <span class="math inline">\(\sigma_{ij}\,u_{i,j} = \sigma_{ij}\,\varepsilon_{ij}\)</span>, avec <span class="math inline">\(\varepsilon_{ij} = \tfrac{1}{2}(u_{i,j} + u_{j,i})\)</span>. À quoi sert ce résultat ?</p></li>
+<li><p>La loi de Hooke s’écrit <span class="math inline">\(\sigma_{ij} = \lambda\,\varepsilon_{kk}\,\delta_{ij} + 2\mu\,\varepsilon_{ij}\)</span>. Calculez <span class="math inline">\(\sigma_{kk}\)</span>, puis inversez la loi pour exprimer <span class="math inline">\(\varepsilon_{ij}\)</span> en fonction de <span class="math inline">\(\sigma_{ij}\)</span>, sans jamais écrire de composantes.</p></li>
+<li><p>Que devient <span class="math inline">\(\varepsilon_{kk}\)</span> quand <span class="math inline">\(\lambda \to \infty\)</span> à <span class="math inline">\(\mu\)</span> fixé, pour une contrainte finie ? Quel matériau se comporte ainsi ?</p></li>
+</ol>
+</section>
+<section id="problème-2-doù-vient-le-facteur-3" class="level2">
+<h2 class="anchored" data-anchor-id="problème-2-doù-vient-le-facteur-3">Problème 2 – D’où vient le facteur 3 ?</h2>
+<p>Une plaque en aluminium (<span class="math inline">\(E = 70\)</span> GPa, <span class="math inline">\(\nu = 0{,}33\)</span>) de largeur <span class="math inline">\(W = 50\)</span> mm et d’épaisseur <span class="math inline">\(t = 3\)</span> mm est percée d’un trou de diamètre <span class="math inline">\(d = 2a = 10\)</span> mm, et transmet une force de traction de 15 kN, i.e., <span class="math inline">\(SWt=15\)</span> kN (voir <a href="#fig-plaque" class="quarto-xref">Figure&nbsp;1</a>). Au baccalauréat, on calcule la contrainte au bord du trou en multipliant la contrainte nominale <span class="math inline">\(S\)</span> par un facteur <span class="math inline">\(K_t\)</span> qui vient d’une équation non linéaire et fonction de <span class="math inline">\(\frac{2a}{W}\)</span>. Le but de cet exercice est de déterminer d’où vient l’équation et son domaine de validité.</p>
+<div id="cell-fig-plaque" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display">
+<div id="fig-plaque" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-plaque-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="devoir-1_files/figure-html/fig-plaque-output-1.png" width="720" height="223" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-plaque-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Plaque de largeur <span class="math inline">\(W\)</span> percée d’un trou de diamètre <span class="math inline">\(d = 2a\)</span>, tirée par une contrainte uniforme <span class="math inline">\(S\)</span> loin du trou, dans la direction 1. L’angle <span class="math inline">\(\theta\)</span> est mesuré à partir de l’axe 1.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<section id="partie-a-plaque-infinie-à-la-main" class="level3">
+<h3 class="anchored" data-anchor-id="partie-a-plaque-infinie-à-la-main">Partie A – Plaque infinie, à la main</h3>
+<p>On suppose d’abord <span class="math inline">\(W \to \infty\)</span> et un état plan de contrainte, i.e., <span class="math inline">\(\sigma_{33}=0\)</span>. Loin du trou, <span class="math inline">\(\sigma_{11} = S\)</span> et toutes les autres contraintes sont nulles. On décompose ce chargement en deux problèmes plus simples, qu’on résout séparément.</p>
+<ol type="a">
+<li><p><strong>Décomposition.</strong> Montrez avec un schéma que l’état de contrainte loin du trou est la somme d’une traction <strong>équibiaxiale</strong> <span class="math inline">\(S/2\)</span> et d’un état <span class="math inline">\(\sigma_{11} = S/2\)</span>, <span class="math inline">\(\sigma_{22} = -S/2\)</span>. Dessinez ensuite ce second état sur un carré tourné de 45°. Pourquoi l’appelle-t-on <strong>cisaillement pur</strong> ? Le cercle de Mohr montre rapidement ce résultat.</p></li>
+<li><p><strong>Partie équibiaxiale.</strong> En coordonnées polaires, la solution de Lamé a la forme <span class="math inline">\(\sigma_{rr} = A + B/r^2\)</span> et <span class="math inline">\(\sigma_{\theta\theta} = A - B/r^2\)</span>. Trouvez <span class="math inline">\(A\)</span> et <span class="math inline">\(B\)</span> pour un trou libre, i.e., sans aucune pression interne, dans une plaque infinie soumise à une traction équibiaxiale <span class="math inline">\(T\)</span>. Que vaut <span class="math inline">\(\sigma_{\theta\theta}\)</span> au bord du trou ?</p></li>
+</ol>
+<p><strong>Le cisaillement pur en coordonnées polaires.</strong> Loin du trou, un cisaillement pur d’intensité <span class="math inline">\(T\)</span> (<span class="math inline">\(\sigma_{11} = T\)</span>, <span class="math inline">\(\sigma_{22} = -T\)</span>) s’écrit <span class="math display">\[
+\sigma_{rr} = T\cos 2\theta, \qquad \sigma_{\theta\theta} = -T\cos 2\theta, \qquad \sigma_{r\theta} = -T\sin 2\theta .
+\]</span> Quand on parcourt un cercle loin du trou, on passe d’une traction (<span class="math inline">\(\theta = 0\)</span>) à un cisaillement (45°), puis à une compression (90°) : c’est ce que décrivent <span class="math inline">\(\cos 2\theta\)</span> et <span class="math inline">\(\sin 2\theta\)</span> (<a href="#fig-cisaillement-pur" class="quarto-xref">Figure&nbsp;2</a>). Attention aux faces : <span class="math inline">\(\sigma_{rr}\)</span> agit sur les faces de normale <span class="math inline">\(\mathbf{e}_r\)</span>, le long du cercle, et <span class="math inline">\(\sigma_{\theta\theta}\)</span> sur les faces de normale <span class="math inline">\(\mathbf{e}_\theta\)</span>, le long d’un rayon. Le cisaillement <span class="math inline">\(\sigma_{r\theta}\)</span> agit sur les quatre faces.</p>
+<div id="cell-fig-cisaillement-pur" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display">
+<div id="fig-cisaillement-pur" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cisaillement-pur-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="devoir-1_files/figure-html/fig-cisaillement-pur-output-1.png" width="815" height="816" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cisaillement-pur-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Cisaillement pur d’intensité <span class="math inline">\(T\)</span> loin du trou. (a) Chargement dans les axes 1 et 2. (b) Contraintes sur un petit élément polaire, dessinées dans leur sens positif. (c) Valeurs loin du trou, à <span class="math inline">\(\theta = 0\)</span>, 45° et 90°. Rouge : traction ; bleu : compression ; vert : cisaillement.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ol start="3" type="a">
+<li><strong>Partie cisaillement pur.</strong> Avec le trou, la solution a la forme <span class="math display">\[
+\sigma_{rr} = \left( T - \frac{4\alpha}{r^2} - \frac{6\beta}{r^4} \right)\cos 2\theta, \quad
+\sigma_{\theta\theta} = \left( -T + \frac{6\beta}{r^4} \right)\cos 2\theta, \quad
+\sigma_{r\theta} = \left( -T - \frac{2\alpha}{r^2} - \frac{6\beta}{r^4} \right)\sin 2\theta .
+\]</span> Vérifiez que l’équilibre radial <span class="math inline">\(\dfrac{\partial\sigma_{rr}}{\partial r} + \dfrac{1}{r}\dfrac{\partial\sigma_{r\theta}}{\partial\theta} + \dfrac{\sigma_{rr} - \sigma_{\theta\theta}}{r} = 0\)</span> est satisfait pour tous <span class="math inline">\(\alpha\)</span> et <span class="math inline">\(\beta\)</span>, puis trouvez les deux constantes.</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>D’où vient la forme de la solution avec le trou ?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Angle.</strong> Le trou est circulaire : il ne change pas la dépendance en <span class="math inline">\(\theta\)</span> imposée au loin. On cherche donc <span class="math inline">\(\sigma_{rr}\)</span> et <span class="math inline">\(\sigma_{\theta\theta}\)</span> en <span class="math inline">\(\cos 2\theta\)</span> et <span class="math inline">\(\sigma_{r\theta}\)</span> en <span class="math inline">\(\sin 2\theta\)</span>, multipliés par des fonctions de <span class="math inline">\(r\)</span>.</li>
+<li><strong>Compatibilité.</strong> Les déformations doivent dériver d’un déplacement (séance 2). Sans force de volume, on admet que cela impose <span class="math inline">\(\nabla^2(\sigma_{rr} + \sigma_{\theta\theta}) = 0\)</span>. Avec <span class="math inline">\(\cos 2\theta\)</span>, les seules puissances possibles sont <span class="math inline">\(r^2\)</span> et <span class="math inline">\(r^{-2}\)</span>. La première devient infinie loin du trou ; il reste <span class="math inline">\(\sigma_{rr} + \sigma_{\theta\theta} = -\dfrac{4\alpha}{r^2}\cos 2\theta\)</span>, où <span class="math inline">\(\alpha\)</span> est une constante.</li>
+<li><strong>Équilibre.</strong> Les deux équations d’équilibre donnent alors la part de chaque contrainte dans ce terme, et ne laissent que deux autres termes : un terme indépendant de <span class="math inline">\(r\)</span>, qui est le champ lointain <span class="math inline">\(T\)</span>, et un terme en <span class="math inline">\(r^{-4}\)</span>, de constante <span class="math inline">\(\beta\)</span>.</li>
+</ol>
+<p>Il reste deux constantes, <span class="math inline">\(\alpha\)</span> et <span class="math inline">\(\beta\)</span>, pour les deux conditions au bord libre : <span class="math inline">\(\sigma_{rr}(a) = 0\)</span> et <span class="math inline">\(\sigma_{r\theta}(a) = 0\)</span>.</p>
+</div>
+</div>
+<ol start="4" type="a">
+<li><p>Superposez les deux solutions et montrez qu’au bord du trou <span class="math inline">\(\sigma_{\theta\theta} = S\,(1 - 2\cos 2\theta)\)</span>. Donnez les contraintes aux points A et B. D’où vient le signe au point B ?</p></li>
+<li><p>Le facteur obtenu ne dépend ni de <span class="math inline">\(a\)</span>, ni de <span class="math inline">\(E\)</span>, ni de <span class="math inline">\(\nu\)</span>. Expliquez pourquoi par l’analyse dimensionnelle et par la nature des conditions aux limites. Une plaque d’acier et une plaque d’aluminium identiques, sous la même force, ont-elles la même contrainte maximale ? Le même déplacement ?</p></li>
+</ol>
+</section>
+<section id="partie-b-plaque-de-largeur-finie-par-éléments-finis" class="level3">
+<h3 class="anchored" data-anchor-id="partie-b-plaque-de-largeur-finie-par-éléments-finis">Partie B – Plaque de largeur finie, par éléments finis</h3>
+<p>Le script <a href="../exemples/plaque_trouee.py"><code>plaque_trouee.py</code></a> résout le problème en contraintes planes avec NumPy et SciPy seulement. Placez-le dans votre dossier de travail :</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plaque_trouee <span class="im">import</span> plaque</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> plaque(d<span class="op">=</span><span class="fl">10e-3</span>, W<span class="op">=</span><span class="fl">50e-3</span>, L<span class="op">=</span><span class="fl">200e-3</span>, n<span class="op">=</span><span class="dv">16</span>)   <span class="co"># S = 1 ; n règle la finesse du maillage</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>r[<span class="st">"K_brut"</span>]                                    <span class="co"># contrainte maximale / S</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<p>On définit deux facteurs, selon la contrainte nominale choisie : <span class="math display">\[
+K_{\text{brut}} = \frac{\sigma_{\max}}{S}, \qquad K_{\text{net}} = \frac{\sigma_{\max}}{S_{\text{net}}}, \qquad S_{\text{net}} = \frac{S}{1 - d/W} .
+\]</span></p>
+<ol start="6" type="a">
+<li><p><strong>Convergence.</strong> Pour la plaque, tracez <span class="math inline">\(K_{\text{brut}}\)</span> en fonction du nombre de nœuds pour <span class="math inline">\(n = 2, 4, 8, 16, 24\)</span>. Quel maillage faut-il pour une erreur inférieure à 1 % ? Comparez <span class="math inline">\(\sigma_{\theta\theta}(\theta)\)</span> au bord du trou à votre réponse en d.</p></li>
+<li><p><strong>Effet de la largeur.</strong> Tracez <span class="math inline">\(K_{\text{brut}}\)</span> et <span class="math inline">\(K_{\text{net}}\)</span> pour <span class="math inline">\(d/W\)</span> entre 0,02 et 0,8, avec <span class="math inline">\(L = 4W\)</span>. Ajoutez la formule empirique <span class="math inline">\(K_{\text{net}} \approx 2 + (1 - d/W)^3\)</span>, attribuée à Heywood, qui résume les courbes des manuels. Jusqu’à quel <span class="math inline">\(d/W\)</span> le facteur 3 de la plaque infinie, multiplié par <span class="math inline">\(S\)</span>, est-il exact à 5 % près ? Pourquoi <span class="math inline">\(K_{\text{net}}\)</span> <strong>diminue</strong>-t-il quand le trou grandit, alors que la contrainte maximale augmente ?</p></li>
+<li><p><strong>Effet de la longueur.</strong> Pour <span class="math inline">\(d/W = 0{,}3\)</span>, faites varier <span class="math inline">\(L/W\)</span> de 0,6 à 4. À quelle distance du trou faut-il appliquer la charge pour que le facteur ne change plus ? Reliez votre réponse au principe de Saint-Venant.</p></li>
+<li><p><strong>Retour à la plaque.</strong> Calculez <span class="math inline">\(\sigma_{\max}\)</span> pour la force de 15 kN avec la plaque infinie, la formule empirique et les éléments finis. Un collègue multiplie <span class="math inline">\(K_{\text{net}}\)</span> par la contrainte <strong>brute</strong> <span class="math inline">\(S\)</span>. Quelle erreur fait-il, et est-elle du côté sécuritaire ?</p></li>
+<li><p><strong>Limites.</strong> Citez deux hypothèses de ce calcul qui cesseraient d’être valides si la plaque était en caoutchouc et étirée de 100 %. Pour chacune, dites ce qui changerait au bord du trou.</p></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>D’où viennent les courbes des manuels ?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La solution de la plaque infinie est due à Kirsch (1898). Howland (1930) a ensuite calculé le cas d’une bande de largeur finie. Les manuels reprennent ces résultats sous forme de courbes et de formules ajustées, rassemblées dans l’ouvrage de référence de Pilkey, <em>Peterson’s Stress Concentration Factors</em>. Avant d’utiliser une courbe, vérifiez toujours si la contrainte nominale est calculée sur la section <strong>brute</strong> ou <strong>nette</strong>.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="problème-3-la-pale-qui-tourne" class="level2">
+<h2 class="anchored" data-anchor-id="problème-3-la-pale-qui-tourne">Problème 3 – La pale qui tourne</h2>
+<p>On mesure la déformation d’une pale d’éolienne en fibre de verre (<span class="math inline">\(E = 40\)</span> GPa dans la direction de la pale) avec des caméras fixes au sol. Entre l’image de référence et l’image suivante, la pale a tourné d’un angle <span class="math inline">\(\theta\)</span> dans le plan de l’image. Sa déformation réelle est une traction <span class="math inline">\(e = 1000 \times 10^{-6}\)</span> selon son axe <span class="math inline">\(\mathbf{e}_1\)</span>, avec une contraction transversale <span class="math inline">\(-\nu e\)</span> (<span class="math inline">\(\nu = 0{,}3\)</span>). Un code calcule la petite déformation <span class="math inline">\(\varepsilon_{ij} = \tfrac{1}{2}(u_{i,j} + u_{j,i})\)</span> à partir des déplacements mesurés.</p>
+<ol type="a">
+<li><p>Un point matériel <span class="math inline">\(\mathbf{X}\)</span> est d’abord étiré, puis tourné : <span class="math inline">\(\mathbf{x} = \mathbf{R}\,\mathbf{D}\,\mathbf{X}\)</span>, avec <span class="math inline">\(\mathbf{D} = \operatorname{diag}(1 + e,\ 1 - \nu e)\)</span> et <span class="math inline">\(\mathbf{R}\)</span> la rotation d’angle <span class="math inline">\(\theta\)</span> dans le plan. Calculez <span class="math inline">\(\mathbf{u}(\mathbf{X})\)</span>, puis les trois composantes de <span class="math inline">\(\boldsymbol{\varepsilon}\)</span> que rapporte le code de calcul.</p></li>
+<li><p>Calculez <span class="math inline">\(\varepsilon_{11}\)</span> et la contrainte <span class="math inline">\(E\,\varepsilon_{11}\)</span> pour <span class="math inline">\(\theta = 1°\)</span>, <span class="math inline">\(3°\)</span> et <span class="math inline">\(10°\)</span>. Comparez-les aux valeurs réelles. Que conclurait une personne qui ne connaît pas la rotation ?</p></li>
+<li><p>Quelle rotation maximale peut-on tolérer pour que l’erreur sur <span class="math inline">\(\varepsilon_{11}\)</span> reste inférieure à 5 % de la déformation réelle ? Est-ce réaliste pour une pale en service ?</p></li>
+<li><p>Posez <span class="math inline">\(\mathbf{F} = \mathbf{R}\mathbf{D}\)</span>. Montrez que <span class="math inline">\(\tfrac{1}{2}(\mathbf{F}^{\mathsf T}\mathbf{F} - \mathbf{I})\)</span> ne dépend pas de <span class="math inline">\(\theta\)</span>, et que cette quantité redonne <span class="math inline">\(e\)</span> et <span class="math inline">\(-\nu e\)</span> à des termes d’ordre <span class="math inline">\(e^2\)</span> près. Quelle propriété de <span class="math inline">\(\mathbf{R}\)</span> avez-vous utilisée ?</p></li>
+</ol>
+</section>
+<section id="références" class="level2">
+<h2 class="anchored" data-anchor-id="références">Références</h2>
+<ul>
+<li>R. C. J. Howland, « On the stresses in the neighbourhood of a circular hole in a strip under tension », <em>Philosophical Transactions of the Royal Society of London A</em>, 229, 49-86, 1930.</li>
+<li>W. D. Pilkey, D. F. Pilkey et Z. Bi, <em>Peterson’s Stress Concentration Factors</em>, Wiley, 2020.</li>
+</ul>
+
+
+<!-- -->
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copié");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copié");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+    const viewSource = window.document.getElementById('quarto-view-source') ||
+                       window.document.getElementById('quarto-code-tools-source');
+    if (viewSource) {
+      const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
+      viewSource.addEventListener("click", function(e) {
+        if (sourceUrl) {
+          // rstudio viewer pane
+          if (/\bcapabilities=\b/.test(window.location)) {
+            window.open(sourceUrl);
+          } else {
+            window.location.href = sourceUrl;
+          }
+        } else {
+          const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
+          modal.show();
+        }
+        return false;
+      });
+    }
+    function toggleCodeHandler(show) {
+      return function(e) {
+        const cellDetails = window.document.querySelectorAll(".cell details.code-fold");
+        for (let i=0; i<cellDetails.length; i++) {
+          const details = cellDetails[i];
+          if (show) {
+            details.open = true;
+          } else {
+            details.removeAttribute("open");
+          }
+        }
+        const cellCodeDivs = window.document.querySelectorAll(".cell div.sourceCode.cell-code");
+        const fromCls = show ? "hidden" : "unhidden";
+        const toCls = show ? "unhidden" : "hidden";
+        for (let i=0; i<cellCodeDivs.length; i++) {
+          const codeDiv = cellCodeDivs[i];
+          if (codeDiv.classList.contains(fromCls)) {
+            codeDiv.classList.remove(fromCls);
+            codeDiv.classList.add(toCls);
+          } 
+        }
+        return false;
+      }
+    }
+    const hideAllCode = window.document.getElementById("quarto-hide-all-code");
+    if (hideAllCode) {
+      hideAllCode.addEventListener("click", toggleCodeHandler(false));
+    }
+    const showAllCode = window.document.getElementById("quarto-show-all-code");
+    if (showAllCode) {
+      showAllCode.addEventListener("click", toggleCodeHandler(true));
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/polystable\.github\.io\/MEC6401-site\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Code défilable","output":"Sortie défilable"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../cours/01-introduction-generale.html" class="pagination-link" aria-label="Séance 1 – Introduction générale à la mécanique des corps déformables">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Séance 1 – Introduction générale à la mécanique des corps déformables</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Code source</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Devoir 1 – Élasticité linéaire et ses limites"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Matière : séances 1 et 2 · À remettre le lundi 1^er^ février 2027, 23 h 59"</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="an">jupyter:</span><span class="co"> mec6401</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>::: {.en-bref}</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>**Ce que ce devoir évalue**</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Manipuler la **notation indicielle** sans revenir aux composantes.</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Résoudre un problème aux limites en élasticité linéaire, par **superposition** et par identification de constantes.</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Comprendre d'où viennent les **facteurs de concentration de contrainte** des tableaux, et vérifier leur domaine de validité par **éléments finis**.</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>Reconnaître une déformation **fictive** due à une rotation finie.</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>**Consignes.** Travail individuel, à remettre sur Moodle en format PDF, avec le code Python des questions numériques. Retard : 10 % par jour. L'usage d'outils d'IA générative est permis s'il est **déclaré** (outil et nature de l'aide). Montrez toutes les étapes et indiquez les unités. Certains problèmes seront repris tels quels au contrôle périodique ou à l'examen final.</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## Problème 1 – Notation indicielle</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>a. Pour chaque expression, dites si elle est valide. Si oui, donnez les indices libres et le nombre d'équations qu'elle représente en 3D. Sinon, expliquez l'erreur.</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>   $$</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>   \text{(i) } t_i = \sigma_{ij}n_j \qquad \text{(ii) } c_i = A_{ij}b_i \qquad \text{(iii) } w = \tfrac{1}{2}\sigma_{ij}\varepsilon_{ij} \qquad \text{(iv) } d_i = A_{ij}B_{jj}c_j</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>   $$</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>b. Montrez que, si $\sigma_{ij} = \sigma_{ji}$, alors $\sigma_{ij}\,u_{i,j} = \sigma_{ij}\,\varepsilon_{ij}$, avec $\varepsilon_{ij} = \tfrac{1}{2}(u_{i,j} + u_{j,i})$. À quoi sert ce résultat ?</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>c. La loi de Hooke s'écrit $\sigma_{ij} = \lambda\,\varepsilon_{kk}\,\delta_{ij} + 2\mu\,\varepsilon_{ij}$. Calculez $\sigma_{kk}$, puis inversez la loi pour exprimer $\varepsilon_{ij}$ en fonction de $\sigma_{ij}$, sans jamais écrire de composantes.</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>d. Que devient $\varepsilon_{kk}$ quand $\lambda \to \infty$ à $\mu$ fixé, pour une contrainte finie ? Quel matériau se comporte ainsi ?</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="fu">## Problème 2 – D'où vient le facteur 3 ?</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>Une plaque en aluminium ($E = 70$ GPa, $\nu = 0{,}33$) de largeur $W = 50$ mm et d'épaisseur $t = 3$ mm est percée d'un trou de diamètre $d = 2a = 10$ mm, et transmet une force de traction de 15 kN, i.e., $SWt=15$ kN (voir @fig-plaque). Au baccalauréat, on calcule la contrainte au bord du trou en multipliant la contrainte nominale $S$ par un facteur $K_t$ qui vient d'une équation non linéaire et fonction de $\frac{2a}{W}$. Le but de cet exercice est de déterminer d'où vient l'équation et son domaine de validité.</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-plaque</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Plaque de largeur $W$ percée d'un trou de diamètre $d = 2a$, tirée par une contrainte uniforme $S$ loin du trou, dans la direction 1. L'angle $\\theta$ est mesuré à partir de l'axe 1."</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Circle, Rectangle, FancyArrowPatch, Arc</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="fl">7.6</span>, <span class="fl">2.9</span>))</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fl(p, q, c<span class="op">=</span><span class="st">"k"</span>, st<span class="op">=</span><span class="st">"-|&gt;"</span>, lw<span class="op">=</span><span class="fl">1.4</span>, ax<span class="op">=</span>ax):</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    ax.add_patch(FancyArrowPatch(p, q, arrowstyle<span class="op">=</span>st, mutation_scale<span class="op">=</span><span class="dv">11</span>, lw<span class="op">=</span>lw, color<span class="op">=</span>c,</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>                                 shrinkA<span class="op">=</span><span class="dv">0</span>, shrinkB<span class="op">=</span><span class="dv">0</span>))</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>ax.add_patch(Rectangle((<span class="op">-</span><span class="dv">4</span>, <span class="op">-</span><span class="fl">1.5</span>), <span class="dv">8</span>, <span class="dv">3</span>, fc<span class="op">=</span><span class="st">"#dce8f5"</span>, ec<span class="op">=</span><span class="st">"#1f4e79"</span>, lw<span class="op">=</span><span class="fl">1.6</span>))</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>ax.add_patch(Circle((<span class="dv">0</span>, <span class="dv">0</span>), <span class="fl">0.6</span>, fc<span class="op">=</span><span class="st">"white"</span>, ec<span class="op">=</span><span class="st">"#1f4e79"</span>, lw<span class="op">=</span><span class="fl">1.6</span>))</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> y <span class="kw">in</span> np.linspace(<span class="op">-</span><span class="fl">1.3</span>, <span class="fl">1.3</span>, <span class="dv">6</span>):</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>    fl((<span class="fl">4.05</span>, y), (<span class="fl">4.75</span>, y), <span class="st">"C3"</span>)<span class="op">;</span> fl((<span class="op">-</span><span class="fl">4.05</span>, y), (<span class="op">-</span><span class="fl">4.75</span>, y), <span class="st">"C3"</span>)</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="fl">4.95</span>, <span class="dv">0</span>, <span class="st">"$S$"</span>, color<span class="op">=</span><span class="st">"C3"</span>, fontsize<span class="op">=</span><span class="dv">14</span>, va<span class="op">=</span><span class="st">"center"</span>)</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="op">-</span><span class="fl">4.95</span>, <span class="dv">0</span>, <span class="st">"$S$"</span>, color<span class="op">=</span><span class="st">"C3"</span>, fontsize<span class="op">=</span><span class="dv">14</span>, va<span class="op">=</span><span class="st">"center"</span>, ha<span class="op">=</span><span class="st">"right"</span>)</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>fl((<span class="op">-</span><span class="fl">3.2</span>, <span class="op">-</span><span class="fl">1.5</span>), (<span class="op">-</span><span class="fl">3.2</span>, <span class="fl">1.5</span>), <span class="st">"0.3"</span>, <span class="st">"&lt;|-|&gt;"</span>, <span class="dv">1</span>)<span class="op">;</span> ax.text(<span class="op">-</span><span class="fl">3.05</span>, <span class="fl">0.6</span>, <span class="st">"$W$"</span>, fontsize<span class="op">=</span><span class="dv">13</span>)</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>fl((<span class="op">-</span><span class="fl">1.0</span>, <span class="op">-</span><span class="fl">0.6</span>), (<span class="op">-</span><span class="fl">1.0</span>, <span class="fl">0.6</span>), <span class="st">"0.3"</span>, <span class="st">"&lt;|-|&gt;"</span>, <span class="dv">1</span>)<span class="op">;</span> ax.text(<span class="op">-</span><span class="fl">1.45</span>, <span class="op">-</span><span class="fl">0.1</span>, <span class="st">"$2a$"</span>, fontsize<span class="op">=</span><span class="dv">13</span>)</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> y <span class="kw">in</span> (<span class="op">-</span><span class="fl">0.6</span>, <span class="fl">0.6</span>):</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>    ax.plot([<span class="op">-</span><span class="fl">1.1</span>, <span class="dv">0</span>], [y, y], color<span class="op">=</span><span class="st">"0.5"</span>, lw<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.radians(<span class="dv">40</span>)</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>ax.plot([<span class="dv">0</span>, <span class="fl">2.3</span>], [<span class="dv">0</span>, <span class="dv">0</span>], <span class="st">"k"</span>, lw<span class="op">=</span><span class="fl">0.8</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>fl((<span class="dv">0</span>, <span class="dv">0</span>), (<span class="fl">1.9</span> <span class="op">*</span> np.cos(t), <span class="fl">1.9</span> <span class="op">*</span> np.sin(t)), <span class="st">"k"</span>, lw<span class="op">=</span><span class="fl">1.2</span>)</span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>ax.text(<span class="fl">1.55</span>, <span class="fl">1.12</span>, <span class="st">"$r$"</span>, fontsize<span class="op">=</span><span class="dv">13</span>)</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>ax.add_patch(Arc((<span class="dv">0</span>, <span class="dv">0</span>), <span class="fl">2.2</span>, <span class="fl">2.2</span>, theta1<span class="op">=</span><span class="dv">0</span>, theta2<span class="op">=</span><span class="dv">40</span>))<span class="op">;</span> ax.text(<span class="fl">1.2</span>, <span class="fl">0.3</span>, <span class="vs">r"</span><span class="dv">$</span><span class="ch">\t</span><span class="vs">heta</span><span class="dv">$</span><span class="vs">"</span>, fontsize<span class="op">=</span><span class="dv">13</span>)</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>ax.plot(<span class="dv">0</span>, <span class="fl">0.6</span>, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"C3"</span>, ms<span class="op">=</span><span class="dv">6</span>)<span class="op">;</span> ax.text(<span class="fl">0.08</span>, <span class="fl">0.72</span>, <span class="st">"A"</span>, color<span class="op">=</span><span class="st">"C3"</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>ax.plot(<span class="fl">0.6</span>, <span class="dv">0</span>, <span class="st">"o"</span>, color<span class="op">=</span><span class="st">"C2"</span>, ms<span class="op">=</span><span class="dv">6</span>)<span class="op">;</span> ax.text(<span class="fl">0.66</span>, <span class="op">-</span><span class="fl">0.36</span>, <span class="st">"B"</span>, color<span class="op">=</span><span class="st">"C2"</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> axes12(ax, x, y, L):</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>    fl((x, y), (x <span class="op">+</span> L, y), lw<span class="op">=</span><span class="fl">1.3</span>, ax<span class="op">=</span>ax)<span class="op">;</span> fl((x, y), (x, y <span class="op">+</span> L), lw<span class="op">=</span><span class="fl">1.3</span>, ax<span class="op">=</span>ax)</span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>    ax.text(x <span class="op">+</span> L <span class="op">+</span> <span class="fl">0.06</span>, y, <span class="st">"1"</span>, fontsize<span class="op">=</span><span class="dv">12</span>, va<span class="op">=</span><span class="st">"center"</span>)</span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>    ax.text(x, y <span class="op">+</span> L <span class="op">+</span> <span class="fl">0.06</span>, <span class="st">"2"</span>, fontsize<span class="op">=</span><span class="dv">12</span>, ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"bottom"</span>)</span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>axes12(ax, <span class="fl">2.75</span>, <span class="op">-</span><span class="fl">1.25</span>, <span class="fl">0.7</span>)</span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="op">-</span><span class="fl">5.5</span>, <span class="fl">5.5</span>)<span class="op">;</span> ax.set_ylim(<span class="op">-</span><span class="fl">1.6</span>, <span class="fl">1.6</span>)<span class="op">;</span> ax.set_aspect(<span class="st">"equal"</span>)<span class="op">;</span> ax.axis(<span class="st">"off"</span>)</span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a><span class="fu">### Partie A – Plaque infinie, à la main</span></span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>On suppose d'abord $W \to \infty$ et un état plan de contrainte, i.e., $\sigma_{33}=0$. Loin du trou, $\sigma_{11} = S$ et toutes les autres contraintes sont nulles. On décompose ce chargement en deux problèmes plus simples, qu'on résout séparément.</span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a>a. **Décomposition.** Montrez avec un schéma que l'état de contrainte loin du trou est la somme d'une traction **équibiaxiale** $S/2$ et d'un état $\sigma_{11} = S/2$, $\sigma_{22} = -S/2$. Dessinez ensuite ce second état sur un carré tourné de 45°. Pourquoi l'appelle-t-on **cisaillement pur** ? Le cercle de Mohr montre rapidement ce résultat.</span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a>b. **Partie équibiaxiale.**  En coordonnées polaires, la solution de Lamé a la forme $\sigma_{rr} = A + B/r^2$ et $\sigma_{\theta\theta} = A - B/r^2$. Trouvez $A$ et $B$ pour un trou libre, i.e., sans aucune pression interne, dans une plaque infinie soumise à une traction équibiaxiale $T$. Que vaut $\sigma_{\theta\theta}$ au bord du trou ?</span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>**Le cisaillement pur en coordonnées polaires.** Loin du trou, un cisaillement pur d'intensité $T$ ($\sigma_{11} = T$, $\sigma_{22} = -T$) s'écrit</span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a>\sigma_{rr} = T\cos 2\theta, \qquad \sigma_{\theta\theta} = -T\cos 2\theta, \qquad \sigma_{r\theta} = -T\sin 2\theta .</span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>Quand on parcourt un cercle loin du trou, on passe d'une traction ($\theta = 0$) à un cisaillement (45°), puis à une compression (90°) : c'est ce que décrivent $\cos 2\theta$ et $\sin 2\theta$ (@fig-cisaillement-pur). Attention aux faces : $\sigma_{rr}$ agit sur les faces de normale $\mathbf{e}_r$, le long du cercle, et $\sigma_{\theta\theta}$ sur les faces de normale $\mathbf{e}_\theta$, le long d'un rayon. Le cisaillement $\sigma_{r\theta}$ agit sur les quatre faces.</span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a><span class="in">```{python}</span></span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-cisaillement-pur</span></span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Cisaillement pur d'intensité $T$ loin du trou. (a) Chargement dans les axes 1 et 2. (b) Contraintes sur un petit élément polaire, dessinées dans leur sens positif. (c) Valeurs loin du trou, à $\\theta = 0$, 45° et 90°. Rouge : traction ; bleu : compression ; vert : cisaillement."</span></span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.patches <span class="im">import</span> Polygon</span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">8.6</span>))</span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>axa, axb, axc <span class="op">=</span> fig.add_subplot(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>), fig.add_subplot(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>), fig.add_subplot(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>bleu, fond <span class="op">=</span> <span class="st">"#1f4e79"</span>, <span class="st">"#dce8f5"</span></span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="co"># (a) chargement</span></span>
+<span id="cb2-100"><a href="#cb2-100" aria-hidden="true" tabindex="-1"></a>axa.add_patch(Rectangle((<span class="op">-</span><span class="fl">1.5</span>, <span class="op">-</span><span class="fl">1.5</span>), <span class="dv">3</span>, <span class="dv">3</span>, fc<span class="op">=</span>fond, ec<span class="op">=</span>bleu, lw<span class="op">=</span><span class="fl">1.6</span>))</span>
+<span id="cb2-101"><a href="#cb2-101" aria-hidden="true" tabindex="-1"></a>axa.add_patch(Circle((<span class="dv">0</span>, <span class="dv">0</span>), <span class="fl">0.18</span>, fc<span class="op">=</span><span class="st">"white"</span>, ec<span class="op">=</span>bleu, lw<span class="op">=</span><span class="fl">1.6</span>))</span>
+<span id="cb2-102"><a href="#cb2-102" aria-hidden="true" tabindex="-1"></a>axa.add_patch(Circle((<span class="dv">0</span>, <span class="dv">0</span>), <span class="fl">1.2</span>, fc<span class="op">=</span><span class="st">"none"</span>, ec<span class="op">=</span><span class="st">"0.35"</span>, lw<span class="op">=</span><span class="fl">1.2</span>, ls<span class="op">=</span><span class="st">"--"</span>))</span>
+<span id="cb2-103"><a href="#cb2-103" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> y <span class="kw">in</span> np.linspace(<span class="op">-</span><span class="fl">1.2</span>, <span class="fl">1.2</span>, <span class="dv">4</span>):</span>
+<span id="cb2-104"><a href="#cb2-104" aria-hidden="true" tabindex="-1"></a>    fl((<span class="fl">1.55</span>, y), (<span class="fl">2.0</span>, y), <span class="st">"C3"</span>, ax<span class="op">=</span>axa)<span class="op">;</span> fl((<span class="op">-</span><span class="fl">1.55</span>, y), (<span class="op">-</span><span class="fl">2.0</span>, y), <span class="st">"C3"</span>, ax<span class="op">=</span>axa)</span>
+<span id="cb2-105"><a href="#cb2-105" aria-hidden="true" tabindex="-1"></a>    fl((y, <span class="fl">2.0</span>), (y, <span class="fl">1.55</span>), <span class="st">"C0"</span>, ax<span class="op">=</span>axa)<span class="op">;</span> fl((y, <span class="op">-</span><span class="fl">2.0</span>), (y, <span class="op">-</span><span class="fl">1.55</span>), <span class="st">"C0"</span>, ax<span class="op">=</span>axa)</span>
+<span id="cb2-106"><a href="#cb2-106" aria-hidden="true" tabindex="-1"></a>axa.text(<span class="fl">2.1</span>, <span class="dv">0</span>, <span class="st">"$T$"</span>, color<span class="op">=</span><span class="st">"C3"</span>, fontsize<span class="op">=</span><span class="dv">14</span>, va<span class="op">=</span><span class="st">"center"</span>)</span>
+<span id="cb2-107"><a href="#cb2-107" aria-hidden="true" tabindex="-1"></a>axa.text(<span class="dv">0</span>, <span class="fl">2.08</span>, <span class="st">"$T$"</span>, color<span class="op">=</span><span class="st">"C0"</span>, fontsize<span class="op">=</span><span class="dv">14</span>, ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"bottom"</span>)</span>
+<span id="cb2-108"><a href="#cb2-108" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> np.radians(<span class="dv">30</span>)</span>
+<span id="cb2-109"><a href="#cb2-109" aria-hidden="true" tabindex="-1"></a>fl((<span class="dv">0</span>, <span class="dv">0</span>), (<span class="fl">1.2</span> <span class="op">*</span> np.cos(t), <span class="fl">1.2</span> <span class="op">*</span> np.sin(t)), lw<span class="op">=</span><span class="fl">1.1</span>, ax<span class="op">=</span>axa)</span>
+<span id="cb2-110"><a href="#cb2-110" aria-hidden="true" tabindex="-1"></a>axa.text(<span class="fl">0.5</span>, <span class="fl">0.45</span>, <span class="vs">r"</span><span class="dv">$</span><span class="vs">r </span><span class="er">\</span><span class="vs">gg a</span><span class="dv">$</span><span class="vs">"</span>, fontsize<span class="op">=</span><span class="dv">12</span>, ha<span class="op">=</span><span class="st">"center"</span>)</span>
+<span id="cb2-111"><a href="#cb2-111" aria-hidden="true" tabindex="-1"></a>axes12(axa, <span class="op">-</span><span class="fl">1.38</span>, <span class="op">-</span><span class="fl">1.38</span>, <span class="fl">0.4</span>)</span>
+<span id="cb2-112"><a href="#cb2-112" aria-hidden="true" tabindex="-1"></a>axa.set_title(<span class="st">"(a) Chargement loin du trou"</span>, fontsize<span class="op">=</span><span class="dv">11</span>)</span>
+<span id="cb2-113"><a href="#cb2-113" aria-hidden="true" tabindex="-1"></a>axa.set_xlim(<span class="op">-</span><span class="fl">2.5</span>, <span class="fl">2.5</span>)<span class="op">;</span> axa.set_ylim(<span class="op">-</span><span class="fl">2.5</span>, <span class="fl">2.5</span>)</span>
+<span id="cb2-114"><a href="#cb2-114" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-115"><a href="#cb2-115" aria-hidden="true" tabindex="-1"></a><span class="co"># élément polaire et contraintes sur ses quatre faces</span></span>
+<span id="cb2-116"><a href="#cb2-116" aria-hidden="true" tabindex="-1"></a>u <span class="op">=</span> <span class="kw">lambda</span> t: np.array([np.cos(t), np.sin(t)])      <span class="co"># e_r</span></span>
+<span id="cb2-117"><a href="#cb2-117" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> <span class="kw">lambda</span> t: np.array([<span class="op">-</span>np.sin(t), np.cos(t)])     <span class="co"># e_theta</span></span>
+<span id="cb2-118"><a href="#cb2-118" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> element(ax, t, r1, r2, dt, s_rr, s_tt, s_rt, L):</span>
+<span id="cb2-119"><a href="#cb2-119" aria-hidden="true" tabindex="-1"></a>    arc <span class="op">=</span> np.linspace(t <span class="op">-</span> dt, t <span class="op">+</span> dt, <span class="dv">30</span>)</span>
+<span id="cb2-120"><a href="#cb2-120" aria-hidden="true" tabindex="-1"></a>    ax.add_patch(Polygon([r1 <span class="op">*</span> u(x) <span class="cf">for</span> x <span class="kw">in</span> arc] <span class="op">+</span> [r2 <span class="op">*</span> u(x) <span class="cf">for</span> x <span class="kw">in</span> arc[::<span class="op">-</span><span class="dv">1</span>]],</span>
+<span id="cb2-121"><a href="#cb2-121" aria-hidden="true" tabindex="-1"></a>                         fc<span class="op">=</span>fond, ec<span class="op">=</span><span class="st">"k"</span>, lw<span class="op">=</span><span class="fl">1.8</span>, zorder<span class="op">=</span><span class="dv">3</span>))</span>
+<span id="cb2-122"><a href="#cb2-122" aria-hidden="true" tabindex="-1"></a>    rm <span class="op">=</span> (r1 <span class="op">+</span> r2) <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb2-123"><a href="#cb2-123" aria-hidden="true" tabindex="-1"></a>    <span class="co"># (centre de la face, normale sortante, sens positif du cisaillement, contrainte normale)</span></span>
+<span id="cb2-124"><a href="#cb2-124" aria-hidden="true" tabindex="-1"></a>    faces <span class="op">=</span> [(r2 <span class="op">*</span> u(t), u(t), v(t), s_rr), (r1 <span class="op">*</span> u(t), <span class="op">-</span>u(t), <span class="op">-</span>v(t), s_rr),</span>
+<span id="cb2-125"><a href="#cb2-125" aria-hidden="true" tabindex="-1"></a>             (rm <span class="op">*</span> u(t <span class="op">+</span> dt), v(t <span class="op">+</span> dt), u(t <span class="op">+</span> dt), s_tt), (rm <span class="op">*</span> u(t <span class="op">-</span> dt), <span class="op">-</span>v(t <span class="op">-</span> dt), <span class="op">-</span>u(t <span class="op">-</span> dt), s_tt)]</span>
+<span id="cb2-126"><a href="#cb2-126" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> P, n, m, s_n <span class="kw">in</span> faces:</span>
+<span id="cb2-127"><a href="#cb2-127" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> s_n <span class="op">&gt;</span> <span class="fl">0.5</span>:</span>
+<span id="cb2-128"><a href="#cb2-128" aria-hidden="true" tabindex="-1"></a>            fl(P <span class="op">+</span> <span class="fl">0.05</span> <span class="op">*</span> n, P <span class="op">+</span> (<span class="fl">0.05</span> <span class="op">+</span> L) <span class="op">*</span> n, <span class="st">"C3"</span>, lw<span class="op">=</span><span class="dv">2</span>, ax<span class="op">=</span>ax)</span>
+<span id="cb2-129"><a href="#cb2-129" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> s_n <span class="op">&lt;</span> <span class="op">-</span><span class="fl">0.5</span>:</span>
+<span id="cb2-130"><a href="#cb2-130" aria-hidden="true" tabindex="-1"></a>            fl(P <span class="op">+</span> (<span class="fl">0.05</span> <span class="op">+</span> L) <span class="op">*</span> n, P <span class="op">+</span> <span class="fl">0.05</span> <span class="op">*</span> n, <span class="st">"C0"</span>, lw<span class="op">=</span><span class="dv">2</span>, ax<span class="op">=</span>ax)</span>
+<span id="cb2-131"><a href="#cb2-131" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">abs</span>(s_rt) <span class="op">&gt;</span> <span class="fl">0.5</span>:</span>
+<span id="cb2-132"><a href="#cb2-132" aria-hidden="true" tabindex="-1"></a>            q <span class="op">=</span> P <span class="op">+</span> <span class="fl">0.10</span> <span class="op">*</span> n</span>
+<span id="cb2-133"><a href="#cb2-133" aria-hidden="true" tabindex="-1"></a>            fl(q <span class="op">-</span> <span class="fl">0.27</span> <span class="op">*</span> s_rt <span class="op">*</span> m, q <span class="op">+</span> <span class="fl">0.27</span> <span class="op">*</span> s_rt <span class="op">*</span> m, <span class="st">"C2"</span>, lw<span class="op">=</span><span class="dv">2</span>, ax<span class="op">=</span>ax)</span>
+<span id="cb2-134"><a href="#cb2-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-135"><a href="#cb2-135" aria-hidden="true" tabindex="-1"></a><span class="co"># (b) les trois contraintes, sens positifs</span></span>
+<span id="cb2-136"><a href="#cb2-136" aria-hidden="true" tabindex="-1"></a>t, r1, r2, dt <span class="op">=</span> np.radians(<span class="dv">40</span>), <span class="fl">1.75</span>, <span class="fl">2.6</span>, np.radians(<span class="fl">11.5</span>)</span>
+<span id="cb2-137"><a href="#cb2-137" aria-hidden="true" tabindex="-1"></a>axb.add_patch(Circle((<span class="dv">0</span>, <span class="dv">0</span>), <span class="fl">0.3</span>, fc<span class="op">=</span><span class="st">"white"</span>, ec<span class="op">=</span>bleu, lw<span class="op">=</span><span class="fl">1.6</span>))</span>
+<span id="cb2-138"><a href="#cb2-138" aria-hidden="true" tabindex="-1"></a>axb.plot([<span class="fl">0.3</span>, <span class="fl">3.3</span>], [<span class="dv">0</span>, <span class="dv">0</span>], color<span class="op">=</span><span class="st">"0.5"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb2-139"><a href="#cb2-139" aria-hidden="true" tabindex="-1"></a>axb.plot(<span class="op">*</span>np.array([<span class="fl">0.3</span> <span class="op">*</span> u(t), <span class="fl">1.0</span> <span class="op">*</span> u(t)]).T, color<span class="op">=</span><span class="st">"0.5"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb2-140"><a href="#cb2-140" aria-hidden="true" tabindex="-1"></a>axb.add_patch(Arc((<span class="dv">0</span>, <span class="dv">0</span>), <span class="fl">1.5</span>, <span class="fl">1.5</span>, theta1<span class="op">=</span><span class="dv">0</span>, theta2<span class="op">=</span><span class="dv">40</span>))<span class="op">;</span> axb.text(<span class="fl">0.82</span>, <span class="fl">0.22</span>, <span class="vs">r"</span><span class="dv">$</span><span class="ch">\t</span><span class="vs">heta</span><span class="dv">$</span><span class="vs">"</span>, fontsize<span class="op">=</span><span class="dv">12</span>)</span>
+<span id="cb2-141"><a href="#cb2-141" aria-hidden="true" tabindex="-1"></a>element(axb, t, r1, r2, dt, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="fl">0.6</span>)</span>
+<span id="cb2-142"><a href="#cb2-142" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> P, nom, c <span class="kw">in</span> [((r2 <span class="op">+</span> <span class="fl">0.86</span>) <span class="op">*</span> u(t), <span class="st">"rr"</span>, <span class="st">"C3"</span>), (<span class="fl">2.8</span> <span class="op">*</span> u(t) <span class="op">+</span> <span class="fl">0.55</span> <span class="op">*</span> v(t), <span class="vs">r"r</span><span class="ch">\t</span><span class="vs">heta"</span>, <span class="st">"C2"</span>),</span>
+<span id="cb2-143"><a href="#cb2-143" aria-hidden="true" tabindex="-1"></a>                  (<span class="fl">2.175</span> <span class="op">*</span> u(t <span class="op">+</span> dt) <span class="op">+</span> <span class="fl">0.88</span> <span class="op">*</span> v(t <span class="op">+</span> dt), <span class="vs">r"</span><span class="ch">\t</span><span class="vs">heta</span><span class="ch">\t</span><span class="vs">heta"</span>, <span class="st">"C3"</span>),</span>
+<span id="cb2-144"><a href="#cb2-144" aria-hidden="true" tabindex="-1"></a>                  (<span class="fl">2.175</span> <span class="op">*</span> u(t <span class="op">-</span> dt) <span class="op">-</span> <span class="fl">0.86</span> <span class="op">*</span> v(t <span class="op">-</span> dt), <span class="vs">r"</span><span class="ch">\t</span><span class="vs">heta</span><span class="ch">\t</span><span class="vs">heta"</span>, <span class="st">"C3"</span>)]:</span>
+<span id="cb2-145"><a href="#cb2-145" aria-hidden="true" tabindex="-1"></a>    axb.text(<span class="op">*</span>P, <span class="vs">rf"</span><span class="dv">$\s</span><span class="vs">igma_</span><span class="ch">{{</span><span class="sc">{</span>nom<span class="sc">}</span><span class="ch">}}</span><span class="dv">$</span><span class="vs">"</span>, color<span class="op">=</span>c, fontsize<span class="op">=</span><span class="dv">14</span>, ha<span class="op">=</span><span class="st">"center"</span>, va<span class="op">=</span><span class="st">"center"</span>)</span>
+<span id="cb2-146"><a href="#cb2-146" aria-hidden="true" tabindex="-1"></a>axb.set_title(<span class="st">"(b) Contraintes en coordonnées polaires"</span>, fontsize<span class="op">=</span><span class="dv">11</span>)</span>
+<span id="cb2-147"><a href="#cb2-147" aria-hidden="true" tabindex="-1"></a>axb.set_xlim(<span class="op">-</span><span class="fl">0.45</span>, <span class="fl">3.6</span>)<span class="op">;</span> axb.set_ylim(<span class="op">-</span><span class="fl">0.7</span>, <span class="fl">3.35</span>)</span>
+<span id="cb2-148"><a href="#cb2-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-149"><a href="#cb2-149" aria-hidden="true" tabindex="-1"></a><span class="co"># (c) cisaillement pur à trois angles</span></span>
+<span id="cb2-150"><a href="#cb2-150" aria-hidden="true" tabindex="-1"></a>r1, r2, dt <span class="op">=</span> <span class="fl">2.0</span>, <span class="fl">2.6</span>, np.radians(<span class="fl">7.5</span>)</span>
+<span id="cb2-151"><a href="#cb2-151" aria-hidden="true" tabindex="-1"></a>axc.add_patch(Circle((<span class="dv">0</span>, <span class="dv">0</span>), <span class="fl">0.3</span>, fc<span class="op">=</span><span class="st">"white"</span>, ec<span class="op">=</span>bleu, lw<span class="op">=</span><span class="fl">1.6</span>))</span>
+<span id="cb2-152"><a href="#cb2-152" aria-hidden="true" tabindex="-1"></a>arc <span class="op">=</span> np.linspace(<span class="dv">0</span>, np.pi <span class="op">/</span> <span class="dv">2</span>, <span class="dv">90</span>)</span>
+<span id="cb2-153"><a href="#cb2-153" aria-hidden="true" tabindex="-1"></a>axc.plot(<span class="fl">2.3</span> <span class="op">*</span> np.cos(arc), <span class="fl">2.3</span> <span class="op">*</span> np.sin(arc), <span class="st">"--"</span>, color<span class="op">=</span><span class="st">"0.6"</span>, lw<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb2-154"><a href="#cb2-154" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> deg, fin <span class="kw">in</span> [(<span class="dv">0</span>, <span class="fl">1.35</span>), (<span class="dv">45</span>, <span class="fl">1.75</span>), (<span class="dv">90</span>, <span class="fl">1.35</span>)]:</span>
+<span id="cb2-155"><a href="#cb2-155" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> np.radians(deg)</span>
+<span id="cb2-156"><a href="#cb2-156" aria-hidden="true" tabindex="-1"></a>    axc.plot(<span class="op">*</span>np.array([<span class="fl">0.3</span> <span class="op">*</span> u(t), fin <span class="op">*</span> u(t)]).T, color<span class="op">=</span><span class="st">"0.5"</span>, lw<span class="op">=</span><span class="fl">0.8</span>)</span>
+<span id="cb2-157"><a href="#cb2-157" aria-hidden="true" tabindex="-1"></a>    element(axc, t, r1, r2, dt, np.cos(<span class="dv">2</span> <span class="op">*</span> t), <span class="op">-</span>np.cos(<span class="dv">2</span> <span class="op">*</span> t), <span class="op">-</span>np.sin(<span class="dv">2</span> <span class="op">*</span> t), <span class="fl">0.5</span>)</span>
+<span id="cb2-158"><a href="#cb2-158" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x, y, lignes <span class="kw">in</span> [</span>
+<span id="cb2-159"><a href="#cb2-159" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">3.35</span>, <span class="fl">0.45</span>, [(<span class="vs">r"</span><span class="dv">$</span><span class="ch">\t</span><span class="vs">heta = 0</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">"k"</span>), (<span class="vs">r"</span><span class="dv">$\s</span><span class="vs">igma_{rr} = </span><span class="op">+</span><span class="vs">T</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">"C3"</span>),</span>
+<span id="cb2-160"><a href="#cb2-160" aria-hidden="true" tabindex="-1"></a>                  (<span class="vs">r"</span><span class="dv">$\s</span><span class="vs">igma_{</span><span class="ch">\t</span><span class="vs">heta</span><span class="ch">\t</span><span class="vs">heta} = -T</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">"C0"</span>), (<span class="vs">r"</span><span class="dv">$\s</span><span class="vs">igma_{r</span><span class="ch">\t</span><span class="vs">heta} = 0</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">"0.4"</span>)]),</span>
+<span id="cb2-161"><a href="#cb2-161" aria-hidden="true" tabindex="-1"></a>    (<span class="fl">2.35</span>, <span class="fl">2.45</span>, [(<span class="vs">r"</span><span class="dv">$</span><span class="ch">\t</span><span class="vs">heta = 45°</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">"k"</span>), (<span class="vs">r"</span><span class="dv">$\s</span><span class="vs">igma_{rr} = </span><span class="dv">\s</span><span class="vs">igma_{</span><span class="ch">\t</span><span class="vs">heta</span><span class="ch">\t</span><span class="vs">heta} = 0</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">"0.4"</span>),</span>
+<span id="cb2-162"><a href="#cb2-162" aria-hidden="true" tabindex="-1"></a>                  (<span class="vs">r"</span><span class="dv">$\s</span><span class="vs">igma_{r</span><span class="ch">\t</span><span class="vs">heta} = -T</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">"C2"</span>)]),</span>
+<span id="cb2-163"><a href="#cb2-163" aria-hidden="true" tabindex="-1"></a>    (<span class="op">-</span><span class="fl">2.05</span>, <span class="fl">2.75</span>, [(<span class="vs">r"</span><span class="dv">$</span><span class="ch">\t</span><span class="vs">heta = 90°</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">"k"</span>), (<span class="vs">r"</span><span class="dv">$\s</span><span class="vs">igma_{rr} = -T</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">"C0"</span>),</span>
+<span id="cb2-164"><a href="#cb2-164" aria-hidden="true" tabindex="-1"></a>                   (<span class="vs">r"</span><span class="dv">$\s</span><span class="vs">igma_{</span><span class="ch">\t</span><span class="vs">heta</span><span class="ch">\t</span><span class="vs">heta} = </span><span class="op">+</span><span class="vs">T</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">"C3"</span>), (<span class="vs">r"</span><span class="dv">$\s</span><span class="vs">igma_{r</span><span class="ch">\t</span><span class="vs">heta} = 0</span><span class="dv">$</span><span class="vs">"</span>, <span class="st">"0.4"</span>)])]:</span>
+<span id="cb2-165"><a href="#cb2-165" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k, (texte, c) <span class="kw">in</span> <span class="bu">enumerate</span>(lignes):</span>
+<span id="cb2-166"><a href="#cb2-166" aria-hidden="true" tabindex="-1"></a>        axc.text(x, y <span class="op">-</span> <span class="fl">0.3</span> <span class="op">*</span> k, texte, color<span class="op">=</span>c, fontsize<span class="op">=</span><span class="dv">11</span>, va<span class="op">=</span><span class="st">"center"</span>)</span>
+<span id="cb2-167"><a href="#cb2-167" aria-hidden="true" tabindex="-1"></a>axc.set_title(<span class="st">"(c) Cisaillement pur, loin du trou ($r </span><span class="ch">\\</span><span class="st">gg a$)"</span>, fontsize<span class="op">=</span><span class="dv">11</span>)</span>
+<span id="cb2-168"><a href="#cb2-168" aria-hidden="true" tabindex="-1"></a>axc.set_xlim(<span class="op">-</span><span class="fl">2.2</span>, <span class="fl">4.4</span>)<span class="op">;</span> axc.set_ylim(<span class="op">-</span><span class="fl">1.0</span>, <span class="fl">3.3</span>)</span>
+<span id="cb2-169"><a href="#cb2-169" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> (axa, axb, axc):</span>
+<span id="cb2-170"><a href="#cb2-170" aria-hidden="true" tabindex="-1"></a>    x.set_aspect(<span class="st">"equal"</span>)<span class="op">;</span> x.axis(<span class="st">"off"</span>)</span>
+<span id="cb2-171"><a href="#cb2-171" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span>
+<span id="cb2-172"><a href="#cb2-172" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-173"><a href="#cb2-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-174"><a href="#cb2-174" aria-hidden="true" tabindex="-1"></a>c. **Partie cisaillement pur.** Avec le trou, la solution a la forme</span>
+<span id="cb2-175"><a href="#cb2-175" aria-hidden="true" tabindex="-1"></a>   $$</span>
+<span id="cb2-176"><a href="#cb2-176" aria-hidden="true" tabindex="-1"></a>   \sigma_{rr} = \left( T - \frac{4\alpha}{r^2} - \frac{6\beta}{r^4} \right)\cos 2\theta, \quad</span>
+<span id="cb2-177"><a href="#cb2-177" aria-hidden="true" tabindex="-1"></a>   \sigma_{\theta\theta} = \left( -T + \frac{6\beta}{r^4} \right)\cos 2\theta, \quad</span>
+<span id="cb2-178"><a href="#cb2-178" aria-hidden="true" tabindex="-1"></a>   \sigma_{r\theta} = \left( -T - \frac{2\alpha}{r^2} - \frac{6\beta}{r^4} \right)\sin 2\theta .</span>
+<span id="cb2-179"><a href="#cb2-179" aria-hidden="true" tabindex="-1"></a>   $$</span>
+<span id="cb2-180"><a href="#cb2-180" aria-hidden="true" tabindex="-1"></a>   Vérifiez que l'équilibre radial $\dfrac{\partial\sigma_{rr}}{\partial r} + \dfrac{1}{r}\dfrac{\partial\sigma_{r\theta}}{\partial\theta} + \dfrac{\sigma_{rr} - \sigma_{\theta\theta}}{r} = 0$ est satisfait pour tous $\alpha$ et $\beta$, puis trouvez les deux constantes.</span>
+<span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="D'où vient la forme de la solution avec le trou ?"}</span>
+<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Angle.** Le trou est circulaire : il ne change pas la dépendance en $\theta$ imposée au loin. On cherche donc $\sigma_{rr}$ et $\sigma_{\theta\theta}$ en $\cos 2\theta$ et $\sigma_{r\theta}$ en $\sin 2\theta$, multipliés par des fonctions de $r$.</span>
+<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Compatibilité.** Les déformations doivent dériver d'un déplacement (séance 2). Sans force de volume, on admet que cela impose $\nabla^2(\sigma_{rr} + \sigma_{\theta\theta}) = 0$. Avec $\cos 2\theta$, les seules puissances possibles sont $r^2$ et $r^{-2}$. La première devient infinie loin du trou ; il reste $\sigma_{rr} + \sigma_{\theta\theta} = -\dfrac{4\alpha}{r^2}\cos 2\theta$, où $\alpha$ est une constante.</span>
+<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Équilibre.** Les deux équations d'équilibre donnent alors la part de chaque contrainte dans ce terme, et ne laissent que deux autres termes : un terme indépendant de $r$, qui est le champ lointain $T$, et un terme en $r^{-4}$, de constante $\beta$.</span>
+<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a>Il reste deux constantes, $\alpha$ et $\beta$, pour les deux conditions au bord libre : $\sigma_{rr}(a) = 0$ et $\sigma_{r\theta}(a) = 0$.</span>
+<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a>d. Superposez les deux solutions et montrez qu'au bord du trou $\sigma_{\theta\theta} = S\,(1 - 2\cos 2\theta)$. Donnez les contraintes aux points A et B. D'où vient le signe au point B ?</span>
+<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a>e. Le facteur obtenu ne dépend ni de $a$, ni de $E$, ni de $\nu$. Expliquez pourquoi par l'analyse dimensionnelle et par la nature des conditions aux limites. Une plaque d'acier et une plaque d'aluminium identiques, sous la même force, ont-elles la même contrainte maximale ? Le même déplacement ?</span>
+<span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-194"><a href="#cb2-194" aria-hidden="true" tabindex="-1"></a><span class="fu">### Partie B – Plaque de largeur finie, par éléments finis</span></span>
+<span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a>Le script <span class="co">[</span><span class="ot">`plaque_trouee.py`</span><span class="co">](../exemples/plaque_trouee.py)</span> résout le problème en contraintes planes avec NumPy et SciPy seulement. Placez-le dans votre dossier de travail :</span>
+<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a><span class="in">```python</span></span>
+<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> plaque_trouee <span class="im">import</span> plaque</span>
+<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> plaque(d<span class="op">=</span><span class="fl">10e-3</span>, W<span class="op">=</span><span class="fl">50e-3</span>, L<span class="op">=</span><span class="fl">200e-3</span>, n<span class="op">=</span><span class="dv">16</span>)   <span class="co"># S = 1 ; n règle la finesse du maillage</span></span>
+<span id="cb2-201"><a href="#cb2-201" aria-hidden="true" tabindex="-1"></a>r[<span class="st">"K_brut"</span>]                                    <span class="co"># contrainte maximale / S</span></span>
+<span id="cb2-202"><a href="#cb2-202" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb2-203"><a href="#cb2-203" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-204"><a href="#cb2-204" aria-hidden="true" tabindex="-1"></a>On définit deux facteurs, selon la contrainte nominale choisie :</span>
+<span id="cb2-205"><a href="#cb2-205" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-206"><a href="#cb2-206" aria-hidden="true" tabindex="-1"></a>K_{\text{brut}} = \frac{\sigma_{\max}}{S}, \qquad K_{\text{net}} = \frac{\sigma_{\max}}{S_{\text{net}}}, \qquad S_{\text{net}} = \frac{S}{1 - d/W} .</span>
+<span id="cb2-207"><a href="#cb2-207" aria-hidden="true" tabindex="-1"></a>$$</span>
+<span id="cb2-208"><a href="#cb2-208" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-209"><a href="#cb2-209" aria-hidden="true" tabindex="-1"></a>f. **Convergence.** Pour la plaque, tracez $K_{\text{brut}}$ en fonction du nombre de nœuds pour $n = 2, 4, 8, 16, 24$. Quel maillage faut-il pour une erreur inférieure à 1 % ? Comparez $\sigma_{\theta\theta}(\theta)$ au bord du trou à votre réponse en d.</span>
+<span id="cb2-210"><a href="#cb2-210" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-211"><a href="#cb2-211" aria-hidden="true" tabindex="-1"></a>g. **Effet de la largeur.** Tracez $K_{\text{brut}}$ et $K_{\text{net}}$ pour $d/W$ entre 0,02 et 0,8, avec $L = 4W$. Ajoutez la formule empirique $K_{\text{net}} \approx 2 + (1 - d/W)^3$, attribuée à Heywood, qui résume les courbes des manuels. Jusqu'à quel $d/W$ le facteur 3 de la plaque infinie, multiplié par $S$, est-il exact à 5 % près ? Pourquoi $K_{\text{net}}$ **diminue**-t-il quand le trou grandit, alors que la contrainte maximale augmente ?</span>
+<span id="cb2-212"><a href="#cb2-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-213"><a href="#cb2-213" aria-hidden="true" tabindex="-1"></a>h. **Effet de la longueur.** Pour $d/W = 0{,}3$, faites varier $L/W$ de 0,6 à 4. À quelle distance du trou faut-il appliquer la charge pour que le facteur ne change plus ? Reliez votre réponse au principe de Saint-Venant.</span>
+<span id="cb2-214"><a href="#cb2-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-215"><a href="#cb2-215" aria-hidden="true" tabindex="-1"></a>i. **Retour à la plaque.** Calculez $\sigma_{\max}$ pour la force de 15 kN avec la plaque infinie, la formule empirique et les éléments finis. Un collègue multiplie $K_{\text{net}}$ par la contrainte **brute** $S$. Quelle erreur fait-il, et est-elle du côté sécuritaire ?</span>
+<span id="cb2-216"><a href="#cb2-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-217"><a href="#cb2-217" aria-hidden="true" tabindex="-1"></a>j. **Limites.** Citez deux hypothèses de ce calcul qui cesseraient d'être valides si la plaque était en caoutchouc et étirée de 100 %. Pour chacune, dites ce qui changerait au bord du trou.</span>
+<span id="cb2-218"><a href="#cb2-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-219"><a href="#cb2-219" aria-hidden="true" tabindex="-1"></a>::: {.callout-note title="D'où viennent les courbes des manuels ?"}</span>
+<span id="cb2-220"><a href="#cb2-220" aria-hidden="true" tabindex="-1"></a>La solution de la plaque infinie est due à Kirsch (1898). Howland (1930) a ensuite calculé le cas d'une bande de largeur finie. Les manuels reprennent ces résultats sous forme de courbes et de formules ajustées, rassemblées dans l'ouvrage de référence de Pilkey, *Peterson's Stress Concentration Factors*. Avant d'utiliser une courbe, vérifiez toujours si la contrainte nominale est calculée sur la section **brute** ou **nette**.</span>
+<span id="cb2-221"><a href="#cb2-221" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb2-222"><a href="#cb2-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-223"><a href="#cb2-223" aria-hidden="true" tabindex="-1"></a><span class="fu">## Problème 3 – La pale qui tourne</span></span>
+<span id="cb2-224"><a href="#cb2-224" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-225"><a href="#cb2-225" aria-hidden="true" tabindex="-1"></a>On mesure la déformation d'une pale d'éolienne en fibre de verre ($E = 40$ GPa dans la direction de la pale) avec des caméras fixes au sol. Entre l'image de référence et l'image suivante, la pale a tourné d'un angle $\theta$ dans le plan de l'image. Sa déformation réelle est une traction $e = 1000 \times 10^{-6}$ selon son axe $\mathbf{e}_1$, avec une contraction transversale $-\nu e$ ($\nu = 0{,}3$). Un code calcule la petite déformation $\varepsilon_{ij} = \tfrac{1}{2}(u_{i,j} + u_{j,i})$ à partir des déplacements mesurés.</span>
+<span id="cb2-226"><a href="#cb2-226" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-227"><a href="#cb2-227" aria-hidden="true" tabindex="-1"></a>a. Un point matériel $\mathbf{X}$ est d'abord étiré, puis tourné : $\mathbf{x} = \mathbf{R}\,\mathbf{D}\,\mathbf{X}$, avec $\mathbf{D} = \operatorname{diag}(1 + e,\ 1 - \nu e)$ et $\mathbf{R}$ la rotation d'angle $\theta$ dans le plan. Calculez $\mathbf{u}(\mathbf{X})$, puis les trois composantes de $\boldsymbol{\varepsilon}$ que rapporte le code de calcul.</span>
+<span id="cb2-228"><a href="#cb2-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-229"><a href="#cb2-229" aria-hidden="true" tabindex="-1"></a>b. Calculez $\varepsilon_{11}$ et la contrainte $E\,\varepsilon_{11}$ pour $\theta = 1°$, $3°$ et $10°$. Comparez-les aux valeurs réelles. Que conclurait une personne qui ne connaît pas la rotation ?</span>
+<span id="cb2-230"><a href="#cb2-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-231"><a href="#cb2-231" aria-hidden="true" tabindex="-1"></a>c. Quelle rotation maximale peut-on tolérer pour que l'erreur sur $\varepsilon_{11}$ reste inférieure à 5 % de la déformation réelle ? Est-ce réaliste pour une pale en service ?</span>
+<span id="cb2-232"><a href="#cb2-232" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-233"><a href="#cb2-233" aria-hidden="true" tabindex="-1"></a>d. Posez $\mathbf{F} = \mathbf{R}\mathbf{D}$. Montrez que $\tfrac{1}{2}(\mathbf{F}^{\mathsf T}\mathbf{F} - \mathbf{I})$ ne dépend pas de $\theta$, et que cette quantité redonne $e$ et $-\nu e$ à des termes d'ordre $e^2$ près. Quelle propriété de $\mathbf{R}$ avez-vous utilisée ?</span>
+<span id="cb2-234"><a href="#cb2-234" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-235"><a href="#cb2-235" aria-hidden="true" tabindex="-1"></a><span class="fu">## Références</span></span>
+<span id="cb2-236"><a href="#cb2-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-237"><a href="#cb2-237" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>R. C. J. Howland, « On the stresses in the neighbourhood of a circular hole in a strip under tension », *Philosophical Transactions of the Royal Society of London A*, 229, 49-86, 1930.</span>
+<span id="cb2-238"><a href="#cb2-238" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>W. D. Pilkey, D. F. Pilkey et Z. Bi, *Peterson's Stress Concentration Factors*, Wiley, 2020.</span>
+</code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
+</div></div></div></div></div>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>MEC6401 · Polytechnique Montréal · Hiver 2027</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

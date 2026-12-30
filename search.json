@@ -1,5 +1,186 @@
 [
   {
+    "objectID": "devoirs/devoir-1.html",
+    "href": "devoirs/devoir-1.html",
+    "title": "Devoir 1 – Élasticité linéaire et ses limites",
+    "section": "",
+    "text": "Ce que ce devoir évalue\n\nManipuler la notation indicielle sans revenir aux composantes.\nRésoudre un problème aux limites en élasticité linéaire, par superposition et par identification de constantes.\nComprendre d’où viennent les facteurs de concentration de contrainte des tableaux, et vérifier leur domaine de validité par éléments finis.\nReconnaître une déformation fictive due à une rotation finie.\nConsignes. Travail individuel, à remettre sur Moodle en format PDF, avec le code Python des questions numériques. Retard : 10 % par jour. L’usage d’outils d’IA générative est permis s’il est déclaré (outil et nature de l’aide). Montrez toutes les étapes et indiquez les unités. Certains problèmes seront repris tels quels au contrôle périodique ou à l’examen final.",
+    "crumbs": [
+      "Accueil",
+      "Devoirs et projet",
+      "Devoir 1 – Élasticité linéaire et ses limites"
+    ]
+  },
+  {
+    "objectID": "devoirs/devoir-1.html#problème-1-notation-indicielle",
+    "href": "devoirs/devoir-1.html#problème-1-notation-indicielle",
+    "title": "Devoir 1 – Élasticité linéaire et ses limites",
+    "section": "Problème 1 – Notation indicielle",
+    "text": "Problème 1 – Notation indicielle\n\nPour chaque expression, dites si elle est valide. Si oui, donnez les indices libres et le nombre d’équations qu’elle représente en 3D. Sinon, expliquez l’erreur. \\[\n\\text{(i) } t_i = \\sigma_{ij}n_j \\qquad \\text{(ii) } c_i = A_{ij}b_i \\qquad \\text{(iii) } w = \\tfrac{1}{2}\\sigma_{ij}\\varepsilon_{ij} \\qquad \\text{(iv) } d_i = A_{ij}B_{jj}c_j\n\\]\nMontrez que, si \\(\\sigma_{ij} = \\sigma_{ji}\\), alors \\(\\sigma_{ij}\\,u_{i,j} = \\sigma_{ij}\\,\\varepsilon_{ij}\\), avec \\(\\varepsilon_{ij} = \\tfrac{1}{2}(u_{i,j} + u_{j,i})\\). À quoi sert ce résultat ?\nLa loi de Hooke s’écrit \\(\\sigma_{ij} = \\lambda\\,\\varepsilon_{kk}\\,\\delta_{ij} + 2\\mu\\,\\varepsilon_{ij}\\). Calculez \\(\\sigma_{kk}\\), puis inversez la loi pour exprimer \\(\\varepsilon_{ij}\\) en fonction de \\(\\sigma_{ij}\\), sans jamais écrire de composantes.\nQue devient \\(\\varepsilon_{kk}\\) quand \\(\\lambda \\to \\infty\\) à \\(\\mu\\) fixé, pour une contrainte finie ? Quel matériau se comporte ainsi ?",
+    "crumbs": [
+      "Accueil",
+      "Devoirs et projet",
+      "Devoir 1 – Élasticité linéaire et ses limites"
+    ]
+  },
+  {
+    "objectID": "devoirs/devoir-1.html#problème-2-doù-vient-le-facteur-3",
+    "href": "devoirs/devoir-1.html#problème-2-doù-vient-le-facteur-3",
+    "title": "Devoir 1 – Élasticité linéaire et ses limites",
+    "section": "Problème 2 – D’où vient le facteur 3 ?",
+    "text": "Problème 2 – D’où vient le facteur 3 ?\nUne plaque en aluminium (\\(E = 70\\) GPa, \\(\\nu = 0{,}33\\)) de largeur \\(W = 50\\) mm et d’épaisseur \\(t = 3\\) mm est percée d’un trou de diamètre \\(d = 2a = 10\\) mm, et transmet une force de traction de 15 kN, i.e., \\(SWt=15\\) kN (voir Figure 1). Au baccalauréat, on calcule la contrainte au bord du trou en multipliant la contrainte nominale \\(S\\) par un facteur \\(K_t\\) qui vient d’une équation non linéaire et fonction de \\(\\frac{2a}{W}\\). Le but de cet exercice est de déterminer d’où vient l’équation et son domaine de validité.\n\n\n\n\n\n\n\n\nFigure 1: Plaque de largeur \\(W\\) percée d’un trou de diamètre \\(d = 2a\\), tirée par une contrainte uniforme \\(S\\) loin du trou, dans la direction 1. L’angle \\(\\theta\\) est mesuré à partir de l’axe 1.\n\n\n\n\n\n\nPartie A – Plaque infinie, à la main\nOn suppose d’abord \\(W \\to \\infty\\) et un état plan de contrainte, i.e., \\(\\sigma_{33}=0\\). Loin du trou, \\(\\sigma_{11} = S\\) et toutes les autres contraintes sont nulles. On décompose ce chargement en deux problèmes plus simples, qu’on résout séparément.\n\nDécomposition. Montrez avec un schéma que l’état de contrainte loin du trou est la somme d’une traction équibiaxiale \\(S/2\\) et d’un état \\(\\sigma_{11} = S/2\\), \\(\\sigma_{22} = -S/2\\). Dessinez ensuite ce second état sur un carré tourné de 45°. Pourquoi l’appelle-t-on cisaillement pur ? Le cercle de Mohr montre rapidement ce résultat.\nPartie équibiaxiale. En coordonnées polaires, la solution de Lamé a la forme \\(\\sigma_{rr} = A + B/r^2\\) et \\(\\sigma_{\\theta\\theta} = A - B/r^2\\). Trouvez \\(A\\) et \\(B\\) pour un trou libre, i.e., sans aucune pression interne, dans une plaque infinie soumise à une traction équibiaxiale \\(T\\). Que vaut \\(\\sigma_{\\theta\\theta}\\) au bord du trou ?\n\nLe cisaillement pur en coordonnées polaires. Loin du trou, un cisaillement pur d’intensité \\(T\\) (\\(\\sigma_{11} = T\\), \\(\\sigma_{22} = -T\\)) s’écrit \\[\n\\sigma_{rr} = T\\cos 2\\theta, \\qquad \\sigma_{\\theta\\theta} = -T\\cos 2\\theta, \\qquad \\sigma_{r\\theta} = -T\\sin 2\\theta .\n\\] Quand on parcourt un cercle loin du trou, on passe d’une traction (\\(\\theta = 0\\)) à un cisaillement (45°), puis à une compression (90°) : c’est ce que décrivent \\(\\cos 2\\theta\\) et \\(\\sin 2\\theta\\) (Figure 2). Attention aux faces : \\(\\sigma_{rr}\\) agit sur les faces de normale \\(\\mathbf{e}_r\\), le long du cercle, et \\(\\sigma_{\\theta\\theta}\\) sur les faces de normale \\(\\mathbf{e}_\\theta\\), le long d’un rayon. Le cisaillement \\(\\sigma_{r\\theta}\\) agit sur les quatre faces.\n\n\n\n\n\n\n\n\nFigure 2: Cisaillement pur d’intensité \\(T\\) loin du trou. (a) Chargement dans les axes 1 et 2. (b) Contraintes sur un petit élément polaire, dessinées dans leur sens positif. (c) Valeurs loin du trou, à \\(\\theta = 0\\), 45° et 90°. Rouge : traction ; bleu : compression ; vert : cisaillement.\n\n\n\n\n\n\nPartie cisaillement pur. Avec le trou, la solution a la forme \\[\n\\sigma_{rr} = \\left( T - \\frac{4\\alpha}{r^2} - \\frac{6\\beta}{r^4} \\right)\\cos 2\\theta, \\quad\n\\sigma_{\\theta\\theta} = \\left( -T + \\frac{6\\beta}{r^4} \\right)\\cos 2\\theta, \\quad\n\\sigma_{r\\theta} = \\left( -T - \\frac{2\\alpha}{r^2} - \\frac{6\\beta}{r^4} \\right)\\sin 2\\theta .\n\\] Vérifiez que l’équilibre radial \\(\\dfrac{\\partial\\sigma_{rr}}{\\partial r} + \\dfrac{1}{r}\\dfrac{\\partial\\sigma_{r\\theta}}{\\partial\\theta} + \\dfrac{\\sigma_{rr} - \\sigma_{\\theta\\theta}}{r} = 0\\) est satisfait pour tous \\(\\alpha\\) et \\(\\beta\\), puis trouvez les deux constantes.\n\n\n\n\n\n\n\nNoteD’où vient la forme de la solution avec le trou ?\n\n\n\n\nAngle. Le trou est circulaire : il ne change pas la dépendance en \\(\\theta\\) imposée au loin. On cherche donc \\(\\sigma_{rr}\\) et \\(\\sigma_{\\theta\\theta}\\) en \\(\\cos 2\\theta\\) et \\(\\sigma_{r\\theta}\\) en \\(\\sin 2\\theta\\), multipliés par des fonctions de \\(r\\).\nCompatibilité. Les déformations doivent dériver d’un déplacement (séance 2). Sans force de volume, on admet que cela impose \\(\\nabla^2(\\sigma_{rr} + \\sigma_{\\theta\\theta}) = 0\\). Avec \\(\\cos 2\\theta\\), les seules puissances possibles sont \\(r^2\\) et \\(r^{-2}\\). La première devient infinie loin du trou ; il reste \\(\\sigma_{rr} + \\sigma_{\\theta\\theta} = -\\dfrac{4\\alpha}{r^2}\\cos 2\\theta\\), où \\(\\alpha\\) est une constante.\nÉquilibre. Les deux équations d’équilibre donnent alors la part de chaque contrainte dans ce terme, et ne laissent que deux autres termes : un terme indépendant de \\(r\\), qui est le champ lointain \\(T\\), et un terme en \\(r^{-4}\\), de constante \\(\\beta\\).\n\nIl reste deux constantes, \\(\\alpha\\) et \\(\\beta\\), pour les deux conditions au bord libre : \\(\\sigma_{rr}(a) = 0\\) et \\(\\sigma_{r\\theta}(a) = 0\\).\n\n\n\nSuperposez les deux solutions et montrez qu’au bord du trou \\(\\sigma_{\\theta\\theta} = S\\,(1 - 2\\cos 2\\theta)\\). Donnez les contraintes aux points A et B. D’où vient le signe au point B ?\nLe facteur obtenu ne dépend ni de \\(a\\), ni de \\(E\\), ni de \\(\\nu\\). Expliquez pourquoi par l’analyse dimensionnelle et par la nature des conditions aux limites. Une plaque d’acier et une plaque d’aluminium identiques, sous la même force, ont-elles la même contrainte maximale ? Le même déplacement ?\n\n\n\nPartie B – Plaque de largeur finie, par éléments finis\nLe script plaque_trouee.py résout le problème en contraintes planes avec NumPy et SciPy seulement. Placez-le dans votre dossier de travail :\nfrom plaque_trouee import plaque\nr = plaque(d=10e-3, W=50e-3, L=200e-3, n=16)   # S = 1 ; n règle la finesse du maillage\nr[\"K_brut\"]                                    # contrainte maximale / S\nOn définit deux facteurs, selon la contrainte nominale choisie : \\[\nK_{\\text{brut}} = \\frac{\\sigma_{\\max}}{S}, \\qquad K_{\\text{net}} = \\frac{\\sigma_{\\max}}{S_{\\text{net}}}, \\qquad S_{\\text{net}} = \\frac{S}{1 - d/W} .\n\\]\n\nConvergence. Pour la plaque, tracez \\(K_{\\text{brut}}\\) en fonction du nombre de nœuds pour \\(n = 2, 4, 8, 16, 24\\). Quel maillage faut-il pour une erreur inférieure à 1 % ? Comparez \\(\\sigma_{\\theta\\theta}(\\theta)\\) au bord du trou à votre réponse en d.\nEffet de la largeur. Tracez \\(K_{\\text{brut}}\\) et \\(K_{\\text{net}}\\) pour \\(d/W\\) entre 0,02 et 0,8, avec \\(L = 4W\\). Ajoutez la formule empirique \\(K_{\\text{net}} \\approx 2 + (1 - d/W)^3\\), attribuée à Heywood, qui résume les courbes des manuels. Jusqu’à quel \\(d/W\\) le facteur 3 de la plaque infinie, multiplié par \\(S\\), est-il exact à 5 % près ? Pourquoi \\(K_{\\text{net}}\\) diminue-t-il quand le trou grandit, alors que la contrainte maximale augmente ?\nEffet de la longueur. Pour \\(d/W = 0{,}3\\), faites varier \\(L/W\\) de 0,6 à 4. À quelle distance du trou faut-il appliquer la charge pour que le facteur ne change plus ? Reliez votre réponse au principe de Saint-Venant.\nRetour à la plaque. Calculez \\(\\sigma_{\\max}\\) pour la force de 15 kN avec la plaque infinie, la formule empirique et les éléments finis. Un collègue multiplie \\(K_{\\text{net}}\\) par la contrainte brute \\(S\\). Quelle erreur fait-il, et est-elle du côté sécuritaire ?\nLimites. Citez deux hypothèses de ce calcul qui cesseraient d’être valides si la plaque était en caoutchouc et étirée de 100 %. Pour chacune, dites ce qui changerait au bord du trou.\n\n\n\n\n\n\n\nNoteD’où viennent les courbes des manuels ?\n\n\n\nLa solution de la plaque infinie est due à Kirsch (1898). Howland (1930) a ensuite calculé le cas d’une bande de largeur finie. Les manuels reprennent ces résultats sous forme de courbes et de formules ajustées, rassemblées dans l’ouvrage de référence de Pilkey, Peterson’s Stress Concentration Factors. Avant d’utiliser une courbe, vérifiez toujours si la contrainte nominale est calculée sur la section brute ou nette.",
+    "crumbs": [
+      "Accueil",
+      "Devoirs et projet",
+      "Devoir 1 – Élasticité linéaire et ses limites"
+    ]
+  },
+  {
+    "objectID": "devoirs/devoir-1.html#problème-3-la-pale-qui-tourne",
+    "href": "devoirs/devoir-1.html#problème-3-la-pale-qui-tourne",
+    "title": "Devoir 1 – Élasticité linéaire et ses limites",
+    "section": "Problème 3 – La pale qui tourne",
+    "text": "Problème 3 – La pale qui tourne\nOn mesure la déformation d’une pale d’éolienne en fibre de verre (\\(E = 40\\) GPa dans la direction de la pale) avec des caméras fixes au sol. Entre l’image de référence et l’image suivante, la pale a tourné d’un angle \\(\\theta\\) dans le plan de l’image. Sa déformation réelle est une traction \\(e = 1000 \\times 10^{-6}\\) selon son axe \\(\\mathbf{e}_1\\), avec une contraction transversale \\(-\\nu e\\) (\\(\\nu = 0{,}3\\)). Un code calcule la petite déformation \\(\\varepsilon_{ij} = \\tfrac{1}{2}(u_{i,j} + u_{j,i})\\) à partir des déplacements mesurés.\n\nUn point matériel \\(\\mathbf{X}\\) est d’abord étiré, puis tourné : \\(\\mathbf{x} = \\mathbf{R}\\,\\mathbf{D}\\,\\mathbf{X}\\), avec \\(\\mathbf{D} = \\operatorname{diag}(1 + e,\\ 1 - \\nu e)\\) et \\(\\mathbf{R}\\) la rotation d’angle \\(\\theta\\) dans le plan. Calculez \\(\\mathbf{u}(\\mathbf{X})\\), puis les trois composantes de \\(\\boldsymbol{\\varepsilon}\\) que rapporte le code de calcul.\nCalculez \\(\\varepsilon_{11}\\) et la contrainte \\(E\\,\\varepsilon_{11}\\) pour \\(\\theta = 1°\\), \\(3°\\) et \\(10°\\). Comparez-les aux valeurs réelles. Que conclurait une personne qui ne connaît pas la rotation ?\nQuelle rotation maximale peut-on tolérer pour que l’erreur sur \\(\\varepsilon_{11}\\) reste inférieure à 5 % de la déformation réelle ? Est-ce réaliste pour une pale en service ?\nPosez \\(\\mathbf{F} = \\mathbf{R}\\mathbf{D}\\). Montrez que \\(\\tfrac{1}{2}(\\mathbf{F}^{\\mathsf T}\\mathbf{F} - \\mathbf{I})\\) ne dépend pas de \\(\\theta\\), et que cette quantité redonne \\(e\\) et \\(-\\nu e\\) à des termes d’ordre \\(e^2\\) près. Quelle propriété de \\(\\mathbf{R}\\) avez-vous utilisée ?",
+    "crumbs": [
+      "Accueil",
+      "Devoirs et projet",
+      "Devoir 1 – Élasticité linéaire et ses limites"
+    ]
+  },
+  {
+    "objectID": "devoirs/devoir-1.html#références",
+    "href": "devoirs/devoir-1.html#références",
+    "title": "Devoir 1 – Élasticité linéaire et ses limites",
+    "section": "Références",
+    "text": "Références\n\nR. C. J. Howland, « On the stresses in the neighbourhood of a circular hole in a strip under tension », Philosophical Transactions of the Royal Society of London A, 229, 49-86, 1930.\nW. D. Pilkey, D. F. Pilkey et Z. Bi, Peterson’s Stress Concentration Factors, Wiley, 2020.",
+    "crumbs": [
+      "Accueil",
+      "Devoirs et projet",
+      "Devoir 1 – Élasticité linéaire et ses limites"
+    ]
+  },
+  {
+    "objectID": "mise-en-route.html",
+    "href": "mise-en-route.html",
+    "title": "Mise en route",
+    "section": "",
+    "text": "En bref\n\nLes exemples des notes utilisent Python avec NumPy, SciPy et Matplotlib.\nQuelques exemples de la partie II (champs 2D/3D en grandes déformations) utilisent la bibliothèque d’éléments finis FEniCSx.\nInstallation recommandée : conda (via Miniforge), qui gère les deux cas sur macOS, Linux et Windows (WSL2).",
+    "crumbs": [
+      "Accueil",
+      "Mise en route"
+    ]
+  },
+  {
+    "objectID": "mise-en-route.html#installer-python-avec-miniforge",
+    "href": "mise-en-route.html#installer-python-avec-miniforge",
+    "title": "Mise en route",
+    "section": "1 Installer Python avec Miniforge",
+    "text": "1 Installer Python avec Miniforge\nMiniforge est une distribution minimale de conda qui utilise par défaut le canal communautaire conda-forge, où se trouve FEniCSx.\n\nTéléchargez l’installateur correspondant à votre système sur la page du projet Miniforge (GitHub, conda-forge/miniforge).\nInstallez-le en suivant les instructions de la page (sous macOS et Linux, un script .sh à lancer dans le terminal).\nOuvrez un nouveau terminal et vérifiez :\n\nconda --version\n\n\n\n\n\n\nNote\n\n\n\nSi vous avez déjà Anaconda ou Miniconda, vous pouvez les utiliser : ajoutez simplement -c conda-forge aux commandes ci-dessous, ou utilisez le fichier environment.yml qui le précise déjà.",
+    "crumbs": [
+      "Accueil",
+      "Mise en route"
+    ]
+  },
+  {
+    "objectID": "mise-en-route.html#créer-lenvironnement-du-cours",
+    "href": "mise-en-route.html#créer-lenvironnement-du-cours",
+    "title": "Mise en route",
+    "section": "2 Créer l’environnement du cours",
+    "text": "2 Créer l’environnement du cours\nCréez un dossier pour le cours et téléchargez-y le fichier environment.yml (clic droit, « Enregistrer le lien sous »). Dans un terminal, placez-vous dans ce dossier, puis :\nconda env create -f environment.yml\nconda activate mec6401\nL’environnement mec6401 contient Python 3.12, NumPy, SciPy, Matplotlib, SymPy, JupyterLab et FEniCSx. Il faut l’activer (conda activate mec6401) chaque fois que vous ouvrez un terminal.\nVérifiez l’installation :\npython -c \"import numpy, scipy, matplotlib; print('OK')\"\n\n\n\n\n\n\nAstuceVersion légère (sans FEniCSx)\n\n\n\nPour les chapitres 1 à 10, NumPy, SciPy et Matplotlib suffisent. Si l’installation de FEniCSx pose problème, téléchargez requirements.txt dans votre dossier et commencez avec :\npython -m pip install -r requirements.txt",
+    "crumbs": [
+      "Accueil",
+      "Mise en route"
+    ]
+  },
+  {
+    "objectID": "mise-en-route.html#exécuter-les-exemples",
+    "href": "mise-en-route.html#exécuter-les-exemples",
+    "title": "Mise en route",
+    "section": "3 Exécuter les exemples",
+    "text": "3 Exécuter les exemples\nChaque bloc de code des notes est autonome : copiez-le (bouton en haut à droite du bloc) dans un fichier .py ou dans une cellule Jupyter.\nOption 1 – script Python\nconda activate mec6401\npython exemple.py\nOption 2 – JupyterLab (recommandé pour explorer)\nconda activate mec6401\njupyter lab\nUne page s’ouvre dans votre navigateur ; créez un carnet (notebook) Python et collez-y le code.\nOption 3 – VS Code : installez les extensions Python et Jupyter, puis choisissez l’interpréteur mec6401 (en bas à droite de la fenêtre).\n\n\n\n\n\n\nAstuceBonne pratique\n\n\n\nNe vous contentez pas d’exécuter le code : changez les paramètres (géométrie, matériau, chargement) et prédisez le résultat avant de relancer. C’est la meilleure façon de développer l’intuition physique visée par le cours.",
+    "crumbs": [
+      "Accueil",
+      "Mise en route"
+    ]
+  },
+  {
+    "objectID": "mise-en-route.html#fenicsx-éléments-finis",
+    "href": "mise-en-route.html#fenicsx-éléments-finis",
+    "title": "Mise en route",
+    "section": "4 FEniCSx (éléments finis)",
+    "text": "4 FEniCSx (éléments finis)\nFEniCSx est utilisé pour quelques exemples de la partie II (plissement, cylindre épais en grandes déformations) et peut servir dans les projets.\nmacOS et Linux : il est déjà inclus dans environment.yml. Vérifiez :\nconda activate mec6401\npython -c \"import dolfinx; print(dolfinx.__version__)\"\nWindows : nous recommandons d’utiliser WSL2 (sous-système Linux de Windows).\n\nDans PowerShell (en mode administrateur) : wsl --install, puis redémarrez.\nOuvrez le terminal Ubuntu et installez Miniforge pour Linux (section 1).\nCréez l’environnement comme à la section 2.\nDans VS Code, l’extension WSL permet de travailler directement dans cet environnement.\n\nAlternative pour tous : Docker. Si Docker est installé, l’image officielle évite toute installation :\ndocker run -ti -v \"$(pwd)\":/root/shared -w /root/shared dolfinx/dolfinx:stable\n\n\n\n\n\n\nAvertissementAttention\n\n\n\nL’interface de FEniCSx évolue d’une version à l’autre. Les exemples des notes indiquent la version utilisée ; si un exemple échoue, vérifiez d’abord votre version avec la commande ci-dessus.",
+    "crumbs": [
+      "Accueil",
+      "Mise en route"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "MEC6401 – Mécanique des corps déformables",
+    "section": "",
+    "text": "Contact: Professeur David Mélançon (david.melancon@polymtl.ca)",
+    "crumbs": [
+      "Accueil",
+      "MEC6401 – Mécanique des corps déformables"
+    ]
+  },
+  {
+    "objectID": "index.html#comment-utiliser-ces-notes",
+    "href": "index.html#comment-utiliser-ces-notes",
+    "title": "MEC6401 – Mécanique des corps déformables",
+    "section": "Comment utiliser ces notes",
+    "text": "Comment utiliser ces notes\nChaque chapitre correspond à une séance de cours. Les dérivations faites au tableau y sont reprises, complétées par des exemples et du code que vous pouvez exécuter et modifier. Chaque page existe aussi en version PDF (lien « PDF » dans la marge de droite).\nQuatre types d’encadrés reviennent tout au long des notes :\n\n\n\n\n\n\nImportantHypothèse linéaire\n\n\n\nIndique l’endroit précis où l’on fait une hypothèse de linéarisation. En grandes déformations, on reviendra sur chacun de ces encadrés pour voir ce qui change.\n\n\n\n\n\n\n\n\nAstuceExemple résolu\n\n\n\nExemple traité de bout en bout : mise en équations, solution analytique, solution numérique et vérification.\n\n\n\n\n\n\n\n\nAvertissementAttention\n\n\n\nPiège fréquent ou confusion classique.\n\n\n\n\n\n\n\n\nNote\n\n\n\nRemarque, rappel ou complément.\n\n\nPour exécuter le code, suivez d’abord la page Mise en route.",
+    "crumbs": [
+      "Accueil",
+      "MEC6401 – Mécanique des corps déformables"
+    ]
+  },
+  {
+    "objectID": "index.html#calendrier",
+    "href": "index.html#calendrier",
+    "title": "MEC6401 – Mécanique des corps déformables",
+    "section": "Calendrier",
+    "text": "Calendrier\n\n\n\nSéance\nDate\nContenu\n\n\n\n\n1\n11 janvier\nIntroduction générale à la mécanique des corps déformables\n\n\n2\n18 janvier\nÉlasticité linéaire : 15 équations, 15 inconnues\n\n\n3\n25 janvier\nCinématique des grandes transformations\n\n\n4\n1er février\nMesures de déformation\n\n\n5\n8 février\nContraintes et lois de bilan\n\n\n6\n15 février\nThermodynamique et hyperélasticité\n\n\n7\n22 février\nContrôle périodique en classe\n\n\n\n1er–5 mars\nSemaine de relâche\n\n\n8\n8 mars\nModèles hyperélastiques\n\n\n9\n15 mars\nProblèmes aux limites en grandes déformations et instabilités matérielles\n\n\n10\n22 mars\nBifurcations et instabilités géométriques\n\n\n11\n31 mars (mercredi, horaire du lundi)\nÉtat de l’art et applications\n\n\n12\n5 avril\nPrésentations des projets en classe\n\n\n13\n12 avril\nExamen final en classe",
+    "crumbs": [
+      "Accueil",
+      "MEC6401 – Mécanique des corps déformables"
+    ]
+  },
+  {
+    "objectID": "index.html#évaluation",
+    "href": "index.html#évaluation",
+    "title": "MEC6401 – Mécanique des corps déformables",
+    "section": "Évaluation",
+    "text": "Évaluation\n\n\n\nÉvaluation\nPoids\nDate(s)\n\n\n\n\nDevoirs 1, 2, 3 et 4 (4 × 2,5 %)\n10 %\n1er février, 15 février, 22 mars, 5 avril (23 h 59)\n\n\nContrôle périodique (en classe, 3 h)\n25 %\n22 février\n\n\nProjet en équipe de deux\n30 %\nproposition 8 mars (5 %), présentation 5 avril (10 %), rapport et code 16 avril (15 %)\n\n\nExamen final (en classe, 3 h)\n35 %\n12 avril\n\n\n\n\n\n\n\n\n\nAvertissementAttention\n\n\n\nCertains problèmes des devoirs seront repris tels quels au contrôle périodique et à l’examen final. L’usage d’outils d’IA générative est permis pour les devoirs s’il est déclaré, mais c’est votre compréhension qui sera évaluée en classe.\n\n\nAu contrôle périodique et à l’examen final, aucune documentation n’est permise. Un aide-mémoire est fourni, et la calculatrice non programmable est autorisée. L’examen final porte sur les séances 1 à 10.",
+    "crumbs": [
+      "Accueil",
+      "MEC6401 – Mécanique des corps déformables"
+    ]
+  },
+  {
+    "objectID": "index.html#références",
+    "href": "index.html#références",
+    "title": "MEC6401 – Mécanique des corps déformables",
+    "section": "Références",
+    "text": "Références\n\nG. A. Holzapfel, Nonlinear Solid Mechanics: A Continuum Approach for Engineering, Wiley, 2000.\nZ. Suo, notes du cours ES 241 – Advanced Elasticity, Harvard University. Trois parties sur les grandes déformations : théorie générale, élasticité des caoutchoucs et cas particuliers.\nJ. J. Vlassak, notes du cours ES 240 – Solid Mechanics, Harvard University.",
+    "crumbs": [
+      "Accueil",
+      "MEC6401 – Mécanique des corps déformables"
+    ]
+  },
+  {
+    "objectID": "index.html#utilisation-de-lintelligence-artificielle",
+    "href": "index.html#utilisation-de-lintelligence-artificielle",
+    "title": "MEC6401 – Mécanique des corps déformables",
+    "section": "Utilisation de l’intelligence artificielle",
+    "text": "Utilisation de l’intelligence artificielle\nLa première ébauche de ce site et ces notes a été co-construite avec Claude Code OPUS 5.6. Chaque page a ensuite été revue et modifiée manuellement par le professeur Mélançon. Il demeure responsable de son contenu. Si vous trouvez une erreur, signalez-la-lui.",
+    "crumbs": [
+      "Accueil",
+      "MEC6401 – Mécanique des corps déformables"
+    ]
+  },
+  {
     "objectID": "cours/01-introduction-generale.html",
     "href": "cours/01-introduction-generale.html",
     "title": "Séance 1 – Introduction générale à la mécanique des corps déformables",
@@ -69,127 +250,6 @@
       "Accueil",
       "Partie I – Fondements",
       "Séance 1 – Introduction générale à la mécanique des corps déformables"
-    ]
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "MEC6401 – Mécanique des corps déformables",
-    "section": "",
-    "text": "Contact: Professeur David Mélançon (david.melancon@polymtl.ca)",
-    "crumbs": [
-      "Accueil",
-      "MEC6401 – Mécanique des corps déformables"
-    ]
-  },
-  {
-    "objectID": "index.html#comment-utiliser-ces-notes",
-    "href": "index.html#comment-utiliser-ces-notes",
-    "title": "MEC6401 – Mécanique des corps déformables",
-    "section": "Comment utiliser ces notes",
-    "text": "Comment utiliser ces notes\nChaque chapitre correspond à une séance de cours. Les dérivations faites au tableau y sont reprises, complétées par des exemples et du code que vous pouvez exécuter et modifier. Chaque page existe aussi en version PDF (lien « PDF » dans la marge de droite).\nQuatre types d’encadrés reviennent tout au long des notes :\n\n\n\n\n\n\nImportantHypothèse linéaire\n\n\n\nIndique l’endroit précis où l’on fait une hypothèse de linéarisation. En grandes déformations, on reviendra sur chacun de ces encadrés pour voir ce qui change.\n\n\n\n\n\n\n\n\nAstuceExemple résolu\n\n\n\nExemple traité de bout en bout : mise en équations, solution analytique, solution numérique et vérification.\n\n\n\n\n\n\n\n\nAvertissementAttention\n\n\n\nPiège fréquent ou confusion classique.\n\n\n\n\n\n\n\n\nNote\n\n\n\nRemarque, rappel ou complément.\n\n\nPour exécuter le code, suivez d’abord la page Mise en route.",
-    "crumbs": [
-      "Accueil",
-      "MEC6401 – Mécanique des corps déformables"
-    ]
-  },
-  {
-    "objectID": "index.html#calendrier",
-    "href": "index.html#calendrier",
-    "title": "MEC6401 – Mécanique des corps déformables",
-    "section": "Calendrier",
-    "text": "Calendrier\n\n\n\nSéance\nDate\nContenu\n\n\n\n\n1\n11 janvier\nIntroduction générale à la mécanique des corps déformables\n\n\n2\n18 janvier\nÉlasticité linéaire : 15 équations, 15 inconnues\n\n\n3\n25 janvier\nCinématique des grandes transformations\n\n\n4\n1er février\nMesures de déformation\n\n\n5\n8 février\nContraintes et lois de bilan\n\n\n6\n15 février\nThermodynamique et hyperélasticité\n\n\n7\n22 février\nContrôle périodique en classe\n\n\n\n1er–5 mars\nSemaine de relâche\n\n\n8\n8 mars\nModèles hyperélastiques\n\n\n9\n15 mars\nProblèmes aux limites en grandes déformations et instabilités matérielles\n\n\n10\n22 mars\nBifurcations et instabilités géométriques\n\n\n11\n31 mars (mercredi, horaire du lundi)\nÉtat de l’art et applications\n\n\n12\n5 avril\nPrésentations des projets en classe\n\n\n13\n12 avril\nExamen final en classe",
-    "crumbs": [
-      "Accueil",
-      "MEC6401 – Mécanique des corps déformables"
-    ]
-  },
-  {
-    "objectID": "index.html#évaluation",
-    "href": "index.html#évaluation",
-    "title": "MEC6401 – Mécanique des corps déformables",
-    "section": "Évaluation",
-    "text": "Évaluation\n\n\n\n\n\n\n\n\nÉvaluation\nPoids\nDate(s)\n\n\n\n\nDevoirs 1, 2, 3 et 4 (4 × 2,5 %)\n10 %\n1er février, 15 février, 22 mars, 5 avril (23 h 59)\n\n\nContrôle périodique (en classe, 3 h)\n25 %\n22 février\n\n\nProjet en équipe de deux\n30 %\nproposition 8 mars (5 %), présentation 5 avril (10 %), rapport et code 16 avril (15 %)\n\n\nExamen final (en classe, 3 h)\n35 %\n12 avril\n\n\n\n\n\n\n\n\n\nAvertissementAttention\n\n\n\nCertains problèmes des devoirs seront repris tels quels au contrôle périodique et à l’examen final. L’usage d’outils d’IA générative est permis pour les devoirs s’il est déclaré, mais c’est votre compréhension qui sera évaluée en classe.\n\n\nAu contrôle périodique et à l’examen final, aucune documentation n’est permise. Un aide-mémoire est fourni, et la calculatrice non programmable est autorisée. L’examen final porte sur les séances 1 à 10.",
-    "crumbs": [
-      "Accueil",
-      "MEC6401 – Mécanique des corps déformables"
-    ]
-  },
-  {
-    "objectID": "index.html#références",
-    "href": "index.html#références",
-    "title": "MEC6401 – Mécanique des corps déformables",
-    "section": "Références",
-    "text": "Références\n\nG. A. Holzapfel, Nonlinear Solid Mechanics: A Continuum Approach for Engineering, Wiley, 2000.\nZ. Suo, notes du cours ES 241 – Advanced Elasticity, Harvard University. Trois parties sur les grandes déformations : théorie générale, élasticité des caoutchoucs et cas particuliers.\nJ. J. Vlassak, notes du cours ES 240 – Solid Mechanics, Harvard University.",
-    "crumbs": [
-      "Accueil",
-      "MEC6401 – Mécanique des corps déformables"
-    ]
-  },
-  {
-    "objectID": "index.html#utilisation-de-lintelligence-artificielle",
-    "href": "index.html#utilisation-de-lintelligence-artificielle",
-    "title": "MEC6401 – Mécanique des corps déformables",
-    "section": "Utilisation de l’intelligence artificielle",
-    "text": "Utilisation de l’intelligence artificielle\nLa première ébauche de ce site et ces notes a été co-construite avec Claude Code OPUS 5.6. Chaque page a ensuite été revue et modifiée manuellement par le professeur Mélançon. Il demeure responsable de son contenu. Si vous trouvez une erreur, signalez-la-lui.",
-    "crumbs": [
-      "Accueil",
-      "MEC6401 – Mécanique des corps déformables"
-    ]
-  },
-  {
-    "objectID": "mise-en-route.html",
-    "href": "mise-en-route.html",
-    "title": "Mise en route",
-    "section": "",
-    "text": "En bref\n\nLes exemples des notes utilisent Python avec NumPy, SciPy et Matplotlib.\nQuelques exemples de la partie II (champs 2D/3D en grandes déformations) utilisent la bibliothèque d’éléments finis FEniCSx.\nInstallation recommandée : conda (via Miniforge), qui gère les deux cas sur macOS, Linux et Windows (WSL2).",
-    "crumbs": [
-      "Accueil",
-      "Mise en route"
-    ]
-  },
-  {
-    "objectID": "mise-en-route.html#installer-python-avec-miniforge",
-    "href": "mise-en-route.html#installer-python-avec-miniforge",
-    "title": "Mise en route",
-    "section": "1 Installer Python avec Miniforge",
-    "text": "1 Installer Python avec Miniforge\nMiniforge est une distribution minimale de conda qui utilise par défaut le canal communautaire conda-forge, où se trouve FEniCSx.\n\nTéléchargez l’installateur correspondant à votre système sur la page du projet Miniforge (GitHub, conda-forge/miniforge).\nInstallez-le en suivant les instructions de la page (sous macOS et Linux, un script .sh à lancer dans le terminal).\nOuvrez un nouveau terminal et vérifiez :\n\nconda --version\n\n\n\n\n\n\nNote\n\n\n\nSi vous avez déjà Anaconda ou Miniconda, vous pouvez les utiliser : ajoutez simplement -c conda-forge aux commandes ci-dessous, ou utilisez le fichier environment.yml qui le précise déjà.",
-    "crumbs": [
-      "Accueil",
-      "Mise en route"
-    ]
-  },
-  {
-    "objectID": "mise-en-route.html#créer-lenvironnement-du-cours",
-    "href": "mise-en-route.html#créer-lenvironnement-du-cours",
-    "title": "Mise en route",
-    "section": "2 Créer l’environnement du cours",
-    "text": "2 Créer l’environnement du cours\nCréez un dossier pour le cours et téléchargez-y le fichier environment.yml (clic droit, « Enregistrer le lien sous »). Dans un terminal, placez-vous dans ce dossier, puis :\nconda env create -f environment.yml\nconda activate mec6401\nL’environnement mec6401 contient Python 3.12, NumPy, SciPy, Matplotlib, SymPy, JupyterLab et FEniCSx. Il faut l’activer (conda activate mec6401) chaque fois que vous ouvrez un terminal.\nVérifiez l’installation :\npython -c \"import numpy, scipy, matplotlib; print('OK')\"\n\n\n\n\n\n\nAstuceVersion légère (sans FEniCSx)\n\n\n\nPour les chapitres 1 à 10, NumPy, SciPy et Matplotlib suffisent. Si l’installation de FEniCSx pose problème, téléchargez requirements.txt dans votre dossier et commencez avec :\npython -m pip install -r requirements.txt",
-    "crumbs": [
-      "Accueil",
-      "Mise en route"
-    ]
-  },
-  {
-    "objectID": "mise-en-route.html#exécuter-les-exemples",
-    "href": "mise-en-route.html#exécuter-les-exemples",
-    "title": "Mise en route",
-    "section": "3 Exécuter les exemples",
-    "text": "3 Exécuter les exemples\nChaque bloc de code des notes est autonome : copiez-le (bouton en haut à droite du bloc) dans un fichier .py ou dans une cellule Jupyter.\nOption 1 – script Python\nconda activate mec6401\npython exemple.py\nOption 2 – JupyterLab (recommandé pour explorer)\nconda activate mec6401\njupyter lab\nUne page s’ouvre dans votre navigateur ; créez un carnet (notebook) Python et collez-y le code.\nOption 3 – VS Code : installez les extensions Python et Jupyter, puis choisissez l’interpréteur mec6401 (en bas à droite de la fenêtre).\n\n\n\n\n\n\nAstuceBonne pratique\n\n\n\nNe vous contentez pas d’exécuter le code : changez les paramètres (géométrie, matériau, chargement) et prédisez le résultat avant de relancer. C’est la meilleure façon de développer l’intuition physique visée par le cours.",
-    "crumbs": [
-      "Accueil",
-      "Mise en route"
-    ]
-  },
-  {
-    "objectID": "mise-en-route.html#fenicsx-éléments-finis",
-    "href": "mise-en-route.html#fenicsx-éléments-finis",
-    "title": "Mise en route",
-    "section": "4 FEniCSx (éléments finis)",
-    "text": "4 FEniCSx (éléments finis)\nFEniCSx est utilisé pour quelques exemples de la partie II (plissement, cylindre épais en grandes déformations) et peut servir dans les projets.\nmacOS et Linux : il est déjà inclus dans environment.yml. Vérifiez :\nconda activate mec6401\npython -c \"import dolfinx; print(dolfinx.__version__)\"\nWindows : nous recommandons d’utiliser WSL2 (sous-système Linux de Windows).\n\nDans PowerShell (en mode administrateur) : wsl --install, puis redémarrez.\nOuvrez le terminal Ubuntu et installez Miniforge pour Linux (section 1).\nCréez l’environnement comme à la section 2.\nDans VS Code, l’extension WSL permet de travailler directement dans cet environnement.\n\nAlternative pour tous : Docker. Si Docker est installé, l’image officielle évite toute installation :\ndocker run -ti -v \"$(pwd)\":/root/shared -w /root/shared dolfinx/dolfinx:stable\n\n\n\n\n\n\nAvertissementAttention\n\n\n\nL’interface de FEniCSx évolue d’une version à l’autre. Les exemples des notes indiquent la version utilisée ; si un exemple échoue, vérifiez d’abord votre version avec la commande ci-dessus.",
-    "crumbs": [
-      "Accueil",
-      "Mise en route"
     ]
   }
 ]
